@@ -3,465 +3,550 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRIQUEST — X-O-X Pattern Challenge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09051e">
+<title>TRIQUEST — X-O-X Challenge</title>
 
-<!-- Custom browser tab icon -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%230b0730'/%3E%3Ctext x='50' y='67' font-size='65' text-anchor='middle' font-weight='bold' fill='%2300eaff'%3EX%3C/text%3E%3Ccircle cx='76' cy='25' r='13' fill='none' stroke='%23ff4de1' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2309051e'/%3E%3Ctext x='50' y='68' font-size='65' text-anchor='middle' fill='%2300eaff' font-weight='bold'%3EX%3C/text%3E%3Ccircle cx='77' cy='25' r='13' fill='none' stroke='%23ff4de1' stroke-width='7'/%3E%3C/svg%3E">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
 :root {
-  --cyan: #00eaff;
-  --pink: #ff4de1;
-  --purple: #9b5cff;
-  --yellow: #ffdc55;
-  --green: #49ff9b;
-  --bg: #08051e;
-  --panel: #151039;
+  --cyan:#00eaff;
+  --pink:#ff4de1;
+  --purple:#9b5cff;
+  --yellow:#ffdc55;
+  --green:#49ff9b;
+  --bg:#08051e;
+  --panel:#17113b;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  color: white;
-  font-family: 'Nunito', sans-serif;
+  margin:0;
+  min-height:100vh;
+  color:white;
+  font-family:Nunito,sans-serif;
   background:
-    radial-gradient(ellipse at 15% 5%, #29115e 0%, transparent 35%),
-    radial-gradient(ellipse at 85% 20%, #301052 0%, transparent 35%),
-    radial-gradient(ellipse at 50% 100%, #17104c 0%, transparent 50%),
+    radial-gradient(ellipse at 15% 5%,#29115e,transparent 38%),
+    radial-gradient(ellipse at 85% 20%,#301052,transparent 35%),
     var(--bg);
 }
 
-button, select { font: inherit; }
+button,select { font:inherit; }
 
 button {
-  cursor: pointer;
-  color: white;
-  border: 0;
-  font-weight: 900;
-  transition: .18s ease;
+  color:white;
+  cursor:pointer;
+  border:0;
+  font-weight:900;
+  transition:.18s ease;
 }
 
-button:hover { transform: translateY(-2px); filter: brightness(1.15); }
-button:active { transform: scale(.97); }
+button:hover:not(:disabled) {
+  transform:translateY(-2px);
+  filter:brightness(1.15);
+}
+
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
 
 .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 18px 4%;
-  border-bottom: 1px solid #6534b7;
-  background: #0c0827d9;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  backdrop-filter: blur(14px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:15px 4%;
+  border-bottom:1px solid #6540a9;
+  background:#0c0827ed;
+  position:sticky;
+  top:0;
+  z-index:5;
+  backdrop-filter:blur(14px);
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-.logo-mark {
-  width: 54px;
-  height: 54px;
-  border-radius: 17px;
-  display: grid;
-  place-items: center;
-  font-size: 29px;
-  font-weight: 900;
-  color: var(--cyan);
-  background: linear-gradient(135deg,#172b76,#35105c);
-  border: 2px solid var(--cyan);
-  box-shadow: 0 0 18px #00dfff88;
-  position: relative;
+.logo {
+  width:50px;
+  height:50px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  font-size:29px;
+  font-weight:1000;
+  color:var(--cyan);
+  background:linear-gradient(135deg,#172b76,#35105c);
+  border:2px solid var(--cyan);
+  box-shadow:0 0 17px #00dfff88;
+  position:relative;
 }
 
-.logo-mark::after {
-  content: "O";
-  color: var(--pink);
-  position: absolute;
-  font-size: 17px;
-  right: -8px;
-  top: -9px;
-  text-shadow: 0 0 10px var(--pink);
+.logo:after {
+  content:"O";
+  color:var(--pink);
+  font-size:16px;
+  position:absolute;
+  top:-9px;
+  right:-8px;
 }
 
 .brand-name {
-  font-size: 27px;
-  font-weight: 1000;
-  letter-spacing: 2px;
-  background: linear-gradient(90deg,var(--pink),var(--cyan),var(--yellow));
-  -webkit-background-clip: text;
-  color: transparent;
+  font-size:26px;
+  font-weight:1000;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,var(--pink),var(--cyan),var(--yellow));
+  color:transparent;
+  -webkit-background-clip:text;
 }
 
-.brand-sub { font-size: 11px; color: #c9b9ff; letter-spacing: 1px; }
+.brand-sub {
+  color:#c9b9ff;
+  font-size:10px;
+  letter-spacing:1px;
+}
 
-.top-actions { display: flex; gap: 9px; }
+.top-actions {
+  display:flex;
+  gap:8px;
+}
 
 .round-btn {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: #21194e;
-  border: 1px solid #8061db;
-  font-size: 19px;
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:#21194e;
+  border:1px solid #8061db;
+  font-size:18px;
+}
+
+.round-btn.on {
+  border-color:var(--green);
+  box-shadow:0 0 12px #49ff9b88;
 }
 
 .hero {
-  text-align: center;
-  padding: 32px 15px 20px;
+  text-align:center;
+  padding:30px 15px 18px;
 }
 
 .hero h1 {
-  font-size: clamp(34px,6vw,64px);
-  margin: 0;
-  line-height: 1.1;
-  font-weight: 1000;
-  background: linear-gradient(90deg,#ff65e7,#9c78ff,#00eaff,#ffdf68);
-  -webkit-background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 17px #9b5cff66);
+  font-size:clamp(30px,5vw,58px);
+  margin:0;
+  line-height:1.15;
+  font-weight:1000;
+  background:linear-gradient(90deg,#ff65e7,#9c78ff,#00eaff,#ffdf68);
+  color:transparent;
+  -webkit-background-clip:text;
+  filter:drop-shadow(0 0 15px #9b5cff66);
 }
 
-.hero p { color: #d2c5ff; margin: 10px 0; font-size: 16px; }
+.hero p {
+  color:#d2c5ff;
+  margin:10px 0;
+}
 
-.hero-tags {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 17px;
+.tags {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:15px;
 }
 
 .tag {
-  padding: 7px 13px;
-  border: 1px solid #6949ba;
-  border-radius: 30px;
-  background: #21164b;
-  color: #e7dcff;
-  font-size: 12px;
-  font-weight: 800;
+  background:#21164b;
+  border:1px solid #6949ba;
+  border-radius:30px;
+  padding:7px 12px;
+  color:#e7dcff;
+  font-size:12px;
+  font-weight:800;
 }
 
 .layout {
-  max-width: 1450px;
-  margin: auto;
-  padding: 15px;
-  display: grid;
-  grid-template-columns: 220px minmax(300px,1fr) 220px;
-  gap: 15px;
+  max-width:1400px;
+  margin:auto;
+  padding:15px;
+  display:grid;
+  grid-template-columns:210px minmax(300px,1fr) 210px;
+  gap:15px;
 }
 
 .panel {
-  background: linear-gradient(145deg,#1c1646ed,#100b2feF);
-  border: 1px solid #6442b2;
-  border-radius: 20px;
-  padding: 17px;
-  box-shadow: 0 0 20px #7c39ff20, inset 0 0 20px #6d4bd00b;
+  background:linear-gradient(145deg,#1c1646ed,#100b2feF);
+  border:1px solid #6442b2;
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 0 20px #7c39ff20;
 }
 
 .panel h3 {
-  margin: 0 0 13px;
-  font-size: 16px;
-  letter-spacing: .5px;
+  margin:0 0 12px;
+  font-size:16px;
 }
 
-.side-card { margin-bottom: 13px; }
-
-.reward-box {
-  background: linear-gradient(135deg,#422064,#1d174a);
-  border-color: #ff55d8;
-}
-
-.reward-big { font-size: 35px; }
+.side-card { margin-bottom:12px; }
 
 .stat-line {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid #ffffff16;
-  font-size: 13px;
-  gap: 8px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 0;
+  border-bottom:1px solid #ffffff16;
+  font-size:13px;
 }
 
-.stat-line:last-child { border: 0; }
+.stat-line:last-child { border:0; }
 
-.progress {
-  height: 10px;
-  background: #09071f;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 8px;
+.daily {
+  background:linear-gradient(135deg,#422064,#1d174a);
+  border-color:var(--pink);
 }
 
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg,var(--pink),var(--cyan));
-  border-radius: 20px;
-  transition: width .4s;
-}
-
-.quest { font-size: 13px; margin: 10px 0; color: #e8e0ff; }
-.quest.done { color: var(--green); }
-
-.main-panel { padding: 18px; }
-
-.controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.pill {
-  border-radius: 30px;
-  padding: 10px 17px;
-  background: #21194e;
-  border: 1px solid #6653ae;
-}
-
-.pill.active {
-  background: linear-gradient(90deg,#075b9b,#4930a5);
-  border: 1px solid var(--cyan);
-  box-shadow: 0 0 14px #00dfff77;
-}
-
-select {
-  padding: 10px 12px;
-  color: white;
-  background: #21194e;
-  border: 1px solid #7764c7;
-  border-radius: 10px;
-  font-weight: 800;
-}
-
-.game-area {
-  display: grid;
-  grid-template-columns: minmax(170px,.8fr) minmax(240px,1fr);
-  gap: 17px;
-  align-items: center;
-}
-
-.score-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.score-card {
-  padding: 15px 8px;
-  text-align: center;
-  border-radius: 17px;
-  background: #101e50;
-  border: 1px solid var(--cyan);
-  box-shadow: 0 0 15px #00cfff35;
-}
-
-.score-card.pink {
-  background: #381449;
-  border-color: var(--pink);
-  box-shadow: 0 0 15px #ff4de135;
-}
-
-.player-name { font-size: 12px; font-weight: 900; }
-.score-number { font-size: 42px; font-weight: 1000; }
-.score-caption { font-size: 11px; color: #d9d2ff; }
-
-.turn-box {
-  margin-top: 14px;
-  padding: 17px 12px;
-  text-align: center;
-  border: 1px solid #7353cb;
-  border-radius: 17px;
-  background: #0d0b30;
-}
-
-.turn-box h2 { font-size: 20px; margin: 0 0 8px; color: var(--yellow); }
-.turn-box p { font-size: 13px; color: #cfc5ff; margin: 0; }
-
-.board-wrap {
-  padding: 10px;
-  border-radius: 18px;
-  border: 2px solid #8a5cff;
-  background: #0b0927;
-  box-shadow: 0 0 22px #7b43ff77;
-}
-
-.board {
-  display: grid;
-  gap: 5px;
-}
-
-.cell {
-  aspect-ratio: 1;
-  min-width: 0;
-  border-radius: 8px;
-  background: linear-gradient(145deg,#252654,#151638);
-  border: 1px solid #55558d;
-  color: white;
-  font-size: clamp(16px,3vw,31px);
-  font-weight: 1000;
-  display: grid;
-  place-items: center;
-  padding: 0;
-}
-
-.cell.x { color: var(--cyan); text-shadow: 0 0 12px var(--cyan); }
-.cell.o { color: var(--pink); text-shadow: 0 0 12px var(--pink); }
-
-.cell.match {
-  border: 2px solid var(--yellow);
-  background: #574314;
-  box-shadow: 0 0 14px #ffdb55;
-  animation: pulse .8s infinite alternate;
-}
-
-@keyframes pulse {
-  from { filter: brightness(1); }
-  to { filter: brightness(1.5); }
-}
-
-.cell:disabled { cursor: default; opacity: 1; }
-
-.action-row {
-  display: flex;
-  gap: 9px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 18px;
+.daily-icon {
+  font-size:38px;
+  text-align:center;
+  margin:8px;
 }
 
 .action-btn {
-  padding: 12px 18px;
-  border-radius: 13px;
-  background: linear-gradient(135deg,#087cc1,#1742a1);
-  border: 1px solid var(--cyan);
-  box-shadow: 0 0 12px #00dfff44;
+  padding:11px 16px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#087cc1,#1742a1);
+  border:1px solid var(--cyan);
+  box-shadow:0 0 12px #00dfff33;
 }
 
 .action-btn.pink {
-  background: linear-gradient(135deg,#b72b9d,#671e9b);
-  border-color: var(--pink);
+  background:linear-gradient(135deg,#b72b9d,#671e9b);
+  border-color:var(--pink);
 }
 
 .action-btn.green {
-  background: linear-gradient(135deg,#008d61,#075d48);
-  border-color: var(--green);
+  background:linear-gradient(135deg,#008d61,#075d48);
+  border-color:var(--green);
 }
 
 .action-btn.yellow {
-  background: linear-gradient(135deg,#a36b0a,#69430b);
-  border-color: var(--yellow);
+  background:linear-gradient(135deg,#a36b0a,#69430b);
+  border-color:var(--yellow);
 }
 
 .action-btn.muted {
-  background: #29264d;
-  border-color: #77739f;
+  background:#29264d;
+  border-color:#77739f;
 }
 
-.action-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.action-btn.selected {
+  outline:3px solid white;
+  outline-offset:2px;
+  box-shadow:0 0 20px currentColor;
+}
 
-.bottom-rewards {
-  max-width: 1450px;
-  margin: 0 auto 25px;
-  padding: 15px;
+.main-panel { padding:17px; }
+
+.controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:18px;
+}
+
+.pill {
+  border-radius:30px;
+  padding:10px 16px;
+  background:#21194e;
+  border:1px solid #6653ae;
+}
+
+.pill.active {
+  background:linear-gradient(90deg,#075b9b,#4930a5);
+  border-color:var(--cyan);
+  box-shadow:0 0 14px #00dfff77;
+}
+
+select {
+  padding:9px 12px;
+  color:white;
+  background:#21194e;
+  border:1px solid #7764c7;
+  border-radius:10px;
+  font-weight:800;
+}
+
+.game-area {
+  display:grid;
+  grid-template-columns:minmax(160px,.8fr) minmax(230px,1fr);
+  gap:15px;
+  align-items:center;
+}
+
+.score-cards {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
+.score-card {
+  padding:13px 6px;
+  text-align:center;
+  border-radius:17px;
+  background:#101e50;
+  border:1px solid var(--cyan);
+  box-shadow:0 0 15px #00cfff35;
+}
+
+.score-card.pink {
+  background:#381449;
+  border-color:var(--pink);
+  box-shadow:0 0 15px #ff4de135;
+}
+
+.player-name {
+  font-size:12px;
+  font-weight:900;
+}
+
+.score-number {
+  font-size:40px;
+  font-weight:1000;
+}
+
+.score-caption {
+  font-size:10px;
+  color:#d9d2ff;
+}
+
+.turn-box {
+  margin-top:13px;
+  padding:17px 12px;
+  text-align:center;
+  border:1px solid #7353cb;
+  border-radius:17px;
+  background:#0d0b30;
+}
+
+.turn-box h2 {
+  font-size:19px;
+  margin:0 0 8px;
+  color:var(--yellow);
+}
+
+.turn-box p {
+  font-size:13px;
+  color:#cfc5ff;
+  margin:0;
+}
+
+.symbol-picker {
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top:14px;
+}
+
+.symbol-btn {
+  flex:1;
+  max-width:115px;
+  padding:10px;
+  border-radius:13px;
+  font-size:26px;
+  background:#10244c;
+  border:2px solid var(--cyan);
+  color:var(--cyan);
+}
+
+.symbol-btn.o {
+  background:#371341;
+  border-color:var(--pink);
+  color:var(--pink);
+}
+
+.symbol-btn.selected {
+  outline:3px solid white;
+  outline-offset:2px;
+  box-shadow:0 0 18px currentColor;
+}
+
+.keyboard-help {
+  text-align:center;
+  color:#a99bd7;
+  font-size:11px;
+  margin-top:9px;
+}
+
+.board-wrap {
+  padding:9px;
+  border-radius:18px;
+  border:2px solid #8a5cff;
+  background:#0b0927;
+  box-shadow:0 0 22px #7b43ff77;
+}
+
+.board {
+  display:grid;
+  gap:5px;
+}
+
+.cell {
+  aspect-ratio:1;
+  min-width:0;
+  padding:0;
+  border-radius:7px;
+  background:linear-gradient(145deg,#252654,#151638);
+  border:1px solid #55558d;
+  display:grid;
+  place-items:center;
+  font-size:clamp(16px,3vw,31px);
+  font-weight:1000;
+}
+
+.cell.x {
+  color:var(--cyan);
+  text-shadow:0 0 12px var(--cyan);
+}
+
+.cell.o {
+  color:var(--pink);
+  text-shadow:0 0 12px var(--pink);
+}
+
+.cell.last-move {
+  outline:2px solid var(--yellow);
+  outline-offset:1px;
+}
+
+.cell.scored {
+  background:#574314;
+  border-color:var(--yellow);
+  box-shadow:0 0 13px #ffdb55;
+}
+
+.action-row {
+  display:flex;
+  gap:9px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
+
+.notice {
+  min-height:26px;
+  text-align:center;
+  margin-top:13px;
+  color:var(--yellow);
+  font-size:13px;
+  font-weight:900;
+}
+
+.progress {
+  height:10px;
+  background:#09071f;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:8px;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  border-radius:20px;
+  transition:width .4s;
 }
 
 .reward-strip {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 10px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
 }
 
 .reward-item {
-  padding: 14px 8px;
-  text-align: center;
-  border-radius: 15px;
-  background: #1d1748;
-  border: 1px solid #6347ae;
-  font-size: 12px;
+  padding:13px 7px;
+  text-align:center;
+  border-radius:15px;
+  background:#1d1748;
+  border:1px solid #6347ae;
+  font-size:12px;
 }
 
-.reward-item span { display: block; font-size: 25px; margin-bottom: 5px; }
+.reward-item span {
+  display:block;
+  font-size:25px;
+  margin-bottom:5px;
+}
 
-.notice {
-  min-height: 24px;
-  text-align: center;
-  margin-top: 12px;
-  color: var(--yellow);
-  font-size: 13px;
-  font-weight: 900;
+.bottom {
+  max-width:1400px;
+  margin:0 auto 25px;
+  padding:15px;
 }
 
 .modal {
-  position: fixed;
-  inset: 0;
-  background: #050319eF;
-  z-index: 20;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  position:fixed;
+  inset:0;
+  background:#050319ed;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
 
-.modal.show { display: flex; }
+.modal.show { display:flex; }
 
 .modal-card {
-  width: min(420px,100%);
-  text-align: center;
-  padding: 28px;
-  border-radius: 23px;
-  background: linear-gradient(145deg,#302064,#100b32);
-  border: 2px solid var(--pink);
-  box-shadow: 0 0 35px #c04cff88;
+  width:min(420px,100%);
+  text-align:center;
+  padding:28px;
+  border-radius:23px;
+  background:linear-gradient(145deg,#302064,#100b32);
+  border:2px solid var(--pink);
+  box-shadow:0 0 35px #c04cff88;
 }
 
-.modal-card h2 { color: var(--yellow); font-size: 27px; }
-.modal-card p { color: #ded5ff; }
-
-.hidden { display: none !important; }
+.modal-card h2 { color:var(--yellow); }
+.modal-card p { color:#ded5ff; line-height:1.6; }
 
 footer {
-  text-align: center;
-  color: #8e82c0;
-  font-size: 12px;
-  padding: 15px;
+  text-align:center;
+  color:#8e82c0;
+  font-size:12px;
+  padding:15px;
 }
 
 @media(max-width:950px) {
-  .layout { grid-template-columns: 1fr; }
-  .left-side, .right-side {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 10px;
+  .layout { grid-template-columns:1fr; }
+  .left-side,.right-side {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
   }
-  .side-card { margin: 0; }
+  .side-card { margin:0; }
 }
 
 @media(max-width:600px) {
-  .topbar { padding: 12px; }
-  .brand-name { font-size: 21px; }
-  .brand-sub { font-size: 9px; }
-  .logo-mark { width: 43px; height: 43px; }
-  .game-area { grid-template-columns: 1fr; }
-  .score-number { font-size: 32px; }
-  .left-side, .right-side { grid-template-columns: 1fr 1fr; }
-  .panel { padding: 12px; }
-  .main-panel { padding: 10px; }
-  .reward-strip { grid-template-columns: repeat(2,1fr); }
-  .cell { border-radius: 5px; gap: 2px; }
+  .topbar { padding:11px; }
+  .brand-name { font-size:21px; }
+  .brand-sub { font-size:9px; }
+  .logo { width:43px;height:43px; }
+  .game-area { grid-template-columns:1fr; }
+  .panel { padding:11px; }
+  .main-panel { padding:10px; }
+  .left-side,.right-side { grid-template-columns:1fr 1fr; }
+  .reward-strip { grid-template-columns:repeat(2,1fr); }
+  .cell { border-radius:5px; }
 }
 </style>
 </head>
@@ -470,15 +555,16 @@ footer {
 
 <header class="topbar">
   <div class="brand">
-    <div class="logo-mark">X</div>
+    <div class="logo">X</div>
     <div>
       <div class="brand-name">TRIQUEST</div>
       <div class="brand-sub">THE X-O-X PATTERN CHALLENGE</div>
     </div>
   </div>
+
   <div class="top-actions">
-    <button class="round-btn" id="musicBtn" title="Music on/off">♫</button>
-    <button class="round-btn" id="soundBtn" title="Sound on/off">🔊</button>
+    <button class="round-btn" id="musicBtn" title="Background music">♫</button>
+    <button class="round-btn on" id="soundBtn" title="Sound effects">🔊</button>
     <button class="round-btn" id="helpBtn" title="How to play">?</button>
   </div>
 </header>
@@ -486,7 +572,7 @@ footer {
 <section class="hero">
   <h1>THINK FAST. SPOT THE PATTERN.</h1>
   <p>One board. Endless possibilities. Can you spot them all? ✨</p>
-  <div class="hero-tags">
+  <div class="tags">
     <span class="tag">⚡ BRAIN POWER</span>
     <span class="tag">🎯 PATTERN HUNT</span>
     <span class="tag">🏆 LEVEL UP</span>
@@ -497,24 +583,26 @@ footer {
 <div class="layout">
 
   <aside class="left-side">
-    <section class="panel side-card reward-box">
+    <section class="panel side-card daily">
       <h3>🎁 DAILY BONUS</h3>
-      <div class="reward-big">🎁</div>
+      <div class="daily-icon">🎁</div>
       <div id="dailyText">Your daily reward is ready!</div>
-      <button class="action-btn yellow" id="dailyBtn" style="width:100%;margin-top:12px">Claim reward</button>
+      <button class="action-btn yellow" id="dailyBtn" style="width:100%;margin-top:12px">
+        Claim reward
+      </button>
     </section>
 
     <section class="panel side-card">
       <h3>🔥 YOUR STREAK</h3>
       <div style="font-size:30px;font-weight:1000" id="streak">0 Days</div>
-      <div style="color:#c9baff;font-size:12px">Keep playing and build your streak!</div>
+      <div style="color:#c9baff;font-size:12px">Come back and play again!</div>
     </section>
 
     <section class="panel side-card">
       <h3>🎯 MINI QUESTS</h3>
-      <div class="quest" id="questPlay">☐ Play your first game <b>+10 XP</b></div>
-      <div class="quest" id="questPattern">☐ Claim 3 patterns <b>+20 XP</b></div>
-      <div class="quest" id="questWin">☐ Win a game <b>+50 XP</b></div>
+      <div id="questPlay" class="stat-line">☐ Play a game <b>+10 XP</b></div>
+      <div id="questPattern" class="stat-line">☐ Score 3 patterns <b>+20 XP</b></div>
+      <div id="questWin" class="stat-line">☐ Win a game <b>+50 XP</b></div>
     </section>
 
     <section class="panel side-card">
@@ -526,10 +614,12 @@ footer {
   </aside>
 
   <main class="panel main-panel">
+
     <div class="controls">
       <button class="pill active" id="pvpBtn">👥 Two Players</button>
       <button class="pill" id="cpuBtn">🤖 Vs Computer</button>
-      <label>Board size</label>
+
+      <label for="boardSize">Board size</label>
       <select id="boardSize">
         <option value="3">3 × 3</option>
         <option value="5">5 × 5</option>
@@ -549,6 +639,7 @@ footer {
             <div class="score-number" id="score1">0</div>
             <div class="score-caption">PATTERN POINTS</div>
           </div>
+
           <div class="score-card pink">
             <div class="player-name" id="player2Name">💗 PLAYER 2</div>
             <div class="score-number" id="score2">0</div>
@@ -557,11 +648,18 @@ footer {
         </div>
 
         <div class="turn-box">
-          <h2 id="phaseTitle">PLAYER 1'S TURN</h2>
-          <p id="phaseText">Choose X or O and place as many symbols as you want. Then press Finish Placing.</p>
+          <h2 id="turnTitle">PLAYER 1'S TURN</h2>
+          <p id="turnText">Choose X or O, then place it anywhere on the board.</p>
         </div>
 
-        <div class="notice" id="notice">Let's play! 🚀</div>
+        <div class="symbol-picker">
+          <button class="symbol-btn selected" id="chooseX">X</button>
+          <button class="symbol-btn o" id="chooseO">O</button>
+        </div>
+
+        <div class="keyboard-help">
+          Press X or O on your keyboard to select a symbol.
+        </div>
       </div>
 
       <div class="board-wrap">
@@ -569,41 +667,44 @@ footer {
       </div>
     </div>
 
-    <div class="action-row" id="symbolControls">
-      <button class="action-btn" id="chooseX">✕ Choose X</button>
-      <button class="action-btn pink" id="chooseO">◯ Choose O</button>
-      <button class="action-btn green" id="finishPlace">Finish Placing ✓</button>
-      <button class="action-btn yellow hidden" id="noMatches">No More Matches →</button>
-      <button class="action-btn muted hidden" id="finalPlace">Place Final Symbol</button>
+    <div class="action-row">
       <button class="action-btn muted" id="newGame">↻ New Game</button>
     </div>
+
+    <div class="notice" id="notice">Your move. Make it count! 🚀</div>
   </main>
 
   <aside class="right-side">
     <section class="panel side-card">
       <h3>🏆 ACHIEVEMENTS</h3>
       <div class="stat-line"><span>🎮 Games played</span><b id="games">0</b></div>
-      <div class="stat-line"><span>🎯 Patterns claimed</span><b id="patterns">0</b></div>
+      <div class="stat-line"><span>🎯 Patterns scored</span><b id="patterns">0</b></div>
       <div class="stat-line"><span>🥇 Wins</span><b id="wins">0</b></div>
     </section>
 
     <section class="panel side-card">
       <h3>⭐ LEVEL <span id="level">1</span></h3>
-      <div class="progress"><div class="progress-fill" id="levelBar"></div></div>
-      <div style="font-size:12px;text-align:center;margin-top:7px;color:#d9d0ff" id="levelText">0 / 100 XP</div>
+      <div class="progress">
+        <div class="progress-fill" id="levelBar"></div>
+      </div>
+      <div style="font-size:12px;text-align:center;margin-top:7px;color:#d9d0ff" id="levelText">
+        0 / 100 XP
+      </div>
     </section>
 
     <section class="panel side-card">
       <h3>🎁 NEXT UNLOCK</h3>
       <div style="font-size:43px;text-align:center">🧰</div>
       <div style="text-align:center;font-weight:900" id="nextReward">Reach Level 2!</div>
-      <p style="font-size:12px;color:#c9baff;text-align:center">Play, earn XP and unlock more rewards.</p>
+      <p style="font-size:12px;color:#c9baff;text-align:center">
+        Play and earn XP to level up.
+      </p>
     </section>
   </aside>
 
 </div>
 
-<section class="bottom-rewards panel">
+<section class="bottom panel">
   <h3 style="margin-top:0">✨ YOUR REWARD COLLECTION</h3>
   <div class="reward-strip">
     <div class="reward-item"><span>🎨</span>Board themes</div>
@@ -625,517 +726,701 @@ footer {
 </div>
 
 <script>
-/* ---------------- PLAYER PROGRESS ---------------- */
+/* =====================================
+   PLAYER PROGRESS
+===================================== */
 
-const defaultData = {
-  coins: 0, xp: 0, gems: 0,
-  games: 0, patterns: 0, wins: 0,
-  streak: 0, lastDay: "",
-  dailyClaim: "",
-  questPlay: false,
-  questPattern: false,
-  questWin: false
+const defaults = {
+  coins:0, xp:0, gems:0,
+  games:0, patterns:0, wins:0,
+  streak:0, lastDay:"",
+  dailyClaim:"",
+  questPlay:false,
+  questPattern:false,
+  questWin:false
 };
 
 let data;
 try {
-  data = {...defaultData, ...JSON.parse(localStorage.getItem("triquestProgress") || "{}")};
+  data = {...defaults,...JSON.parse(localStorage.getItem("triquestProgress") || "{}")};
 } catch {
-  data = {...defaultData};
+  data = {...defaults};
 }
 
 function saveData() {
-  localStorage.setItem("triquestProgress", JSON.stringify(data));
+  try {
+    localStorage.setItem("triquestProgress",JSON.stringify(data));
+  } catch(e) {}
   updateProgress();
 }
 
 function level() {
-  return Math.floor(data.xp / 100) + 1;
+  return Math.floor(data.xp/100)+1;
 }
 
 function updateProgress() {
-  document.getElementById("coins").textContent = data.coins;
-  document.getElementById("xp").textContent = data.xp;
-  document.getElementById("gems").textContent = data.gems;
-  document.getElementById("games").textContent = data.games;
-  document.getElementById("patterns").textContent = data.patterns;
-  document.getElementById("wins").textContent = data.wins;
-  document.getElementById("streak").textContent = data.streak + " Days";
+  document.getElementById("coins").textContent=data.coins;
+  document.getElementById("xp").textContent=data.xp;
+  document.getElementById("gems").textContent=data.gems;
+  document.getElementById("games").textContent=data.games;
+  document.getElementById("patterns").textContent=data.patterns;
+  document.getElementById("wins").textContent=data.wins;
+  document.getElementById("streak").textContent=data.streak+" Days";
 
-  const lvl = level();
-  const currentXP = data.xp % 100;
-  document.getElementById("level").textContent = lvl;
-  document.getElementById("levelBar").style.width = currentXP + "%";
-  document.getElementById("levelText").textContent = currentXP + " / 100 XP";
+  const lvl=level();
+  const current=data.xp%100;
 
-  document.getElementById("nextReward").textContent =
-    lvl >= 5 ? "You're a TRIQUEST legend!" : "Reach Level " + (lvl + 1) + "!";
+  document.getElementById("level").textContent=lvl;
+  document.getElementById("levelBar").style.width=current+"%";
+  document.getElementById("levelText").textContent=current+" / 100 XP";
+  document.getElementById("nextReward").textContent="Reach Level "+(lvl+1)+"!";
 
-  ["questPlay","questPattern","questWin"].forEach(id => {
-    const el = document.getElementById(id);
-    const done = data[id];
-    el.classList.toggle("done", done);
-    el.innerHTML = el.innerHTML.replace("☐","☑");
-    if (!done) el.innerHTML = el.innerHTML.replace("☑","☐");
-  });
+  document.getElementById("questPlay").classList.toggle("done",data.questPlay);
+  document.getElementById("questPattern").classList.toggle("done",data.questPattern);
+  document.getElementById("questWin").classList.toggle("done",data.questWin);
 
-  document.getElementById("dailyBtn").disabled =
-    data.dailyClaim === new Date().toDateString();
-  document.getElementById("dailyBtn").textContent =
-    data.dailyClaim === new Date().toDateString() ? "Claimed today ✓" : "Claim reward";
+  document.getElementById("questPlay").innerHTML =
+    (data.questPlay?"☑":"☐")+" Play a game <b>+10 XP</b>";
+  document.getElementById("questPattern").innerHTML =
+    (data.questPattern?"☑":"☐")+" Score 3 patterns <b>+20 XP</b>";
+  document.getElementById("questWin").innerHTML =
+    (data.questWin?"☑":"☐")+" Win a game <b>+50 XP</b>";
+
+  const claimed=data.dailyClaim===new Date().toDateString();
+  document.getElementById("dailyBtn").disabled=claimed;
+  document.getElementById("dailyBtn").textContent=claimed?"Claimed today ✓":"Claim reward";
 }
 
-function earn(xp, coins, message) {
-  data.xp += xp;
-  data.coins += coins;
+function addRewards(xp,coins,message) {
+  const oldLevel=level();
+  data.xp+=xp;
+  data.coins+=coins;
   saveData();
-  if (message) showNotice(message + "  +" + xp + " XP  +" + coins + " coins!");
+
+  if(level()>oldLevel) {
+    popup("LEVEL UP!", "You reached Level "+level()+"! Keep going!", "🌟");
+    soundLevel();
+  }
+
+  if(message) showNotice(message+"  +"+xp+" XP  +"+coins+" coins!");
 }
 
 function showNotice(message) {
-  document.getElementById("notice").textContent = message;
+  document.getElementById("notice").textContent=message;
 }
 
-function popup(title, text, emoji="🏆") {
-  document.getElementById("modalTitle").textContent = title;
-  document.getElementById("modalText").textContent = text;
-  document.getElementById("modalEmoji").textContent = emoji;
+function popup(title,text,emoji="🏆") {
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").textContent=text;
+  document.getElementById("modalEmoji").textContent=emoji;
   document.getElementById("modal").classList.add("show");
 }
 
-document.getElementById("modalClose").onclick = () =>
+document.getElementById("modalClose").onclick=() => {
   document.getElementById("modal").classList.remove("show");
-
-document.getElementById("dailyBtn").onclick = () => {
-  const today = new Date().toDateString();
-  if (data.dailyClaim === today) return;
-
-  data.dailyClaim = today;
-  const yesterday = new Date(Date.now() - 86400000).toDateString();
-  data.streak = data.lastDay === yesterday ? data.streak + 1 : 1;
-  data.lastDay = today;
-  data.coins += 25;
-  data.xp += 10;
-  saveData();
-  popup("Daily bonus claimed!", "You received 25 coins and 10 XP. Come back tomorrow!", "🎁");
 };
 
-/* ---------------- ORIGINAL GAME ---------------- */
+document.getElementById("dailyBtn").onclick=() => {
+  const today=new Date().toDateString();
+  if(data.dailyClaim===today) return;
 
-let size = 8;
-let board = [];
-let currentPlayer = 1;
-let scores = [0,0];
-let mode = "pvp";
-let phase = "place";
-let selectedSymbol = "X";
-let claimed = new Set();
-let turnPlaced = 0;
-let gameOver = false;
-let computerBusy = false;
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  data.streak=data.lastDay===yesterday?data.streak+1:1;
+  data.lastDay=today;
+  data.dailyClaim=today;
+  data.coins+=25;
+  data.xp+=10;
+  saveData();
+  popup("DAILY BONUS!", "You received 25 coins and 10 XP.", "🎁");
+  soundScore();
+};
 
-const boardEl = document.getElementById("board");
+/* =====================================
+   GAME ENGINE
+===================================== */
+
+let size=8;
+let board=[];
+let currentPlayer=1;
+let scores=[0,0];
+let mode="pvp";
+let selectedSymbol="X";
+let gameOver=false;
+let computerBusy=false;
+let claimedPatterns=new Set();
+let lastMove=null;
+let lastScoredCells=[];
+let gameStarted=false;
+let cpuTimer=null;
+
+const boardEl=document.getElementById("board");
 
 function newGame() {
-  size = Number(document.getElementById("boardSize").value);
-  board = Array.from({length:size}, () => Array(size).fill(""));
-  currentPlayer = 1;
-  scores = [0,0];
-  phase = "place";
-  selectedSymbol = "X";
-  claimed = new Set();
-  turnPlaced = 0;
-  gameOver = false;
-  computerBusy = false;
-  render();
-  updateGameText();
-  showNotice("New game! Choose your symbol and start placing. 🚀");
+  clearTimeout(cpuTimer);
+
+  size=Number(document.getElementById("boardSize").value);
+  board=Array.from({length:size},()=>Array(size).fill(""));
+  currentPlayer=1;
+  scores=[0,0];
+  selectedSymbol="X";
+  gameOver=false;
+  computerBusy=false;
+  claimedPatterns=new Set();
+  lastMove=null;
+  lastScoredCells=[];
+  gameStarted=false;
+
+  updateGame();
+  showNotice("New game! Choose X or O and make your first move. 🚀");
 }
 
-function render() {
-  boardEl.innerHTML = "";
-  boardEl.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+function playerName(player) {
+  if(player===1) return "PLAYER 1";
+  return mode==="cpu"?"COMPUTER":"PLAYER 2";
+}
 
-  const matches = phase === "search" ? getMatches() : [];
+function updateGame() {
+  document.getElementById("score1").textContent=scores[0];
+  document.getElementById("score2").textContent=scores[1];
+  document.getElementById("player2Name").textContent=
+    mode==="cpu"?"🤖 COMPUTER":"💗 PLAYER 2";
 
-  for (let r=0; r<size; r++) {
-    for (let c=0; c<size; c++) {
-      const cell = document.createElement("button");
-      cell.className = "cell";
-      cell.textContent = board[r][c] === "X" ? "✕" : board[r][c] === "O" ? "◯" : "";
+  document.getElementById("turnTitle").textContent=
+    gameOver?"GAME OVER":playerName(currentPlayer)+"'S TURN";
 
-      if (board[r][c] === "X") cell.classList.add("x");
-      if (board[r][c] === "O") cell.classList.add("o");
+  document.getElementById("turnText").textContent=
+    gameOver?"Start a new game to play again.":
+    computerBusy?"Computer is choosing its move...":
+    "Choose X or O, then place exactly one symbol.";
 
-      if (matches.some(m => m.cells.some(p => p.r===r && p.c===c))) {
-        cell.classList.add("match");
+  document.getElementById("chooseX").classList.toggle("selected",selectedSymbol==="X");
+  document.getElementById("chooseO").classList.toggle("selected",selectedSymbol==="O");
+
+  document.getElementById("chooseX").disabled=gameOver||computerBusy;
+  document.getElementById("chooseO").disabled=gameOver||computerBusy;
+
+  renderBoard();
+}
+
+function renderBoard() {
+  boardEl.innerHTML="";
+  boardEl.style.gridTemplateColumns=`repeat(${size},minmax(0,1fr))`;
+
+  for(let r=0;r<size;r++) {
+    for(let c=0;c<size;c++) {
+      const cell=document.createElement("button");
+      const symbol=board[r][c];
+
+      cell.className="cell";
+      cell.textContent=symbol==="X"?"X":symbol==="O"?"O":"";
+
+      if(symbol==="X") cell.classList.add("x");
+      if(symbol==="O") cell.classList.add("o");
+
+      if(lastMove && lastMove.r===r && lastMove.c===c) {
+        cell.classList.add("last-move");
       }
 
-      cell.disabled = gameOver || computerBusy || (mode==="cpu" && currentPlayer===2);
-      cell.onclick = () => clickCell(r,c);
+      if(lastScoredCells.some(p=>p.r===r&&p.c===c)) {
+        cell.classList.add("scored");
+      }
+
+      cell.disabled=gameOver||computerBusy||
+        (mode==="cpu"&&currentPlayer===2)||symbol!=="";
+
+      cell.setAttribute("aria-label",
+        symbol?`Row ${r+1}, column ${c+1}, ${symbol}`:
+        `Empty cell, row ${r+1}, column ${c+1}`);
+
+      cell.onclick=()=>placeMove(r,c);
       boardEl.appendChild(cell);
     }
   }
-
-  document.getElementById("score1").textContent = scores[0];
-  document.getElementById("score2").textContent = scores[1];
-  document.getElementById("player2Name").textContent = mode==="cpu" ? "🤖 COMPUTER" : "💗 PLAYER 2";
-
-  document.getElementById("chooseX").classList.toggle("active", selectedSymbol==="X");
-  document.getElementById("chooseO").classList.toggle("active", selectedSymbol==="O");
-
-  document.getElementById("finishPlace").classList.toggle("hidden", phase!=="place");
-  document.getElementById("noMatches").classList.toggle("hidden", phase!=="search");
-  document.getElementById("finalPlace").classList.toggle("hidden", phase!=="final");
-
-  document.getElementById("chooseX").disabled = phase!=="place" && phase!=="final";
-  document.getElementById("chooseO").disabled = phase!=="place" && phase!=="final";
-  document.getElementById("finishPlace").disabled = turnPlaced===0;
 }
 
-function updateGameText() {
-  const player = currentPlayer===1 ? "PLAYER 1" : mode==="cpu" ? "COMPUTER" : "PLAYER 2";
+/* =====================================
+   AUTOMATIC X-O-X DETECTION
+===================================== */
 
-  document.getElementById("phaseTitle").textContent =
-    phase==="place" ? player + "'S TURN — PLACE SYMBOLS" :
-    phase==="search" ? player + " — FIND PATTERNS" :
-    player + " — FINAL PLACEMENT";
+const directions=[
+  [0,1],
+  [1,0],
+  [1,1],
+  [1,-1]
+];
 
-  document.getElementById("phaseText").textContent =
-    phase==="place" ? "Choose X or O and place as many symbols as you want. Then press Finish Placing." :
-    phase==="search" ? "Click a highlighted X-O-X pattern to claim it. Each pattern can be claimed only once." :
-    "Choose X or O and place one final symbol to finish your turn.";
+function patternsCreatedBy(r,c) {
+  const found=[];
 
-  render();
-}
+  for(const [dr,dc] of directions) {
+    /*
+      The new move can be the first, middle,
+      or final cell of a three-cell pattern.
+    */
+    for(let offset=0;offset<3;offset++) {
+      const sr=r-offset*dr;
+      const sc=c-offset*dc;
 
-function clickCell(r,c) {
-  if (gameOver || computerBusy || board[r][c] !== "") return;
+      const cells=[
+        {r:sr,c:sc},
+        {r:sr+dr,c:sc+dc},
+        {r:sr+2*dr,c:sc+2*dc}
+      ];
 
-  if (phase==="place") {
-    board[r][c] = selectedSymbol;
-    turnPlaced++;
-    updateGameText();
-    playTone(440,.06);
-    return;
-  }
+      if(cells.some(p=>p.r<0||p.r>=size||p.c<0||p.c>=size)) {
+        continue;
+      }
 
-  if (phase==="search") {
-    const matches = getMatches();
-    const match = matches.find(m => m.cells.some(p => p.r===r && p.c===c));
+      const a=board[cells[0].r][cells[0].c];
+      const b=board[cells[1].r][cells[1].c];
+      const d=board[cells[2].r][cells[2].c];
 
-    if (!match) {
-      showNotice("That cell is not part of an available X-O-X pattern.");
-      return;
-    }
+      if(a!=="X"||b!=="O"||d!=="X") continue;
 
-    claimed.add(match.key);
-    scores[currentPlayer-1]++;
-    data.patterns++;
+      const key=cells.map(p=>p.r+","+p.c).join("|");
 
-    if (!data.questPattern && data.patterns>=3) {
-      data.questPattern = true;
-      earn(20,10,"Quest complete: 3 patterns claimed!");
-    } else {
-      earn(5,5,"Pattern claimed!");
-    }
-
-    updateGameText();
-    playTone(740,.12);
-    return;
-  }
-
-  if (phase==="final") {
-    board[r][c] = selectedSymbol;
-    playTone(520,.08);
-    passTurn();
-  }
-}
-
-/* Find X-O-X horizontally, vertically and diagonally. */
-function getMatches() {
-  const directions = [
-    [0,1], [1,0], [1,1], [1,-1]
-  ];
-  const found = [];
-
-  for (let r=0; r<size; r++) {
-    for (let c=0; c<size; c++) {
-      for (const [dr,dc] of directions) {
-        const r2=r+dr, c2=c+dc, r3=r+2*dr, c3=c+2*dc;
-        if (r3<0 || r3>=size || c3<0 || c3>=size) continue;
-
-        if (
-          board[r][c]==="X" &&
-          board[r2][c2]==="O" &&
-          board[r3][c3]==="X"
-        ) {
-          const key = `${r},${c}|${r2},${c2}|${r3},${c3}`;
-          if (!claimed.has(key)) {
-            found.push({
-              key,
-              cells: [{r,c},{r:r2,c:c2},{r:r3,c:c3}]
-            });
-          }
-        }
+      if(!claimedPatterns.has(key)) {
+        found.push({key,cells});
       }
     }
   }
+
   return found;
 }
 
-function finishPlacing() {
-  if (phase!=="place" || turnPlaced===0) return;
-  phase = "search";
-  updateGameText();
-  const count = getMatches().length;
-  showNotice(count ? count + " pattern(s) available. Find and claim them!" : "No patterns right now. Press No More Matches when ready.");
-}
+/* =====================================
+   ONE MOVE, ONE TURN
+===================================== */
 
-function finishSearching() {
-  if (phase!=="search") return;
-  phase = "final";
-  updateGameText();
-  showNotice("Now place one final symbol to end your turn.");
-}
+function placeMove(r,c) {
+  if(gameOver||computerBusy||board[r][c]!=="") return;
+  if(mode==="cpu"&&currentPlayer===2) return;
 
-function passTurn() {
-  if (board.every(row => row.every(cell => cell!==""))) {
+  const mover=currentPlayer;
+  const symbol=selectedSymbol;
+
+  board[r][c]=symbol;
+  lastMove={r,c};
+  lastScoredCells=[];
+
+  gameStarted=true;
+
+  playPlaceSound(symbol);
+
+  /* Check only patterns completed by this move. */
+  const newPatterns=patternsCreatedBy(r,c);
+
+  if(newPatterns.length>0) {
+    newPatterns.forEach(pattern=>{
+      claimedPatterns.add(pattern.key);
+      scores[mover-1]++;
+      data.patterns++;
+      lastScoredCells.push(...pattern.cells);
+    });
+
+    const count=newPatterns.length;
+    data.xp+=count*10;
+    data.coins+=count*5;
+
+    if(!data.questPattern&&data.patterns>=3) {
+      data.questPattern=true;
+      data.xp+=20;
+      data.coins+=10;
+    }
+
+    saveData();
+    showNotice(
+      "🔥 "+playerName(mover)+" scored "+count+
+      " pattern"+(count===1?"!":"s!")
+    );
+    soundScore();
+  } else {
+    showNotice(playerName(mover)+" placed "+symbol+". Next player's turn!");
+  }
+
+  if(!data.questPlay) {
+    data.questPlay=true;
+    data.xp+=10;
+    saveData();
+  }
+
+  updateGame();
+
+  /* Check if board is full after scoring. */
+  if(board.every(row=>row.every(cell=>cell!==""))) {
     endGame();
     return;
   }
 
-  currentPlayer = currentPlayer===1 ? 2 : 1;
-  phase = "place";
-  turnPlaced = 0;
-  selectedSymbol = "X";
-  updateGameText();
+  /* The next player gets a fresh choice of X or O. */
+  currentPlayer=mover===1?2:1;
+  selectedSymbol="X";
 
-  if (mode==="cpu" && currentPlayer===2) {
+  if(mode==="cpu"&&currentPlayer===2) {
     computerTurn();
+  } else {
+    updateGame();
   }
 }
 
-function endGame() {
-  gameOver = true;
-  render();
-
-  data.games++;
-  let message = "It's a tie!";
-  if (scores[0]>scores[1]) {
-    message = "Player 1 wins!";
-    data.wins++;
-  } else if (scores[1]>scores[0]) {
-    message = mode==="cpu" ? "Computer wins!" : "Player 2 wins!";
-    if (mode==="pvp") data.wins++;
-  }
-
-  if (!data.questPlay) {
-    data.questPlay = true;
-    data.xp += 10;
-  }
-
-  if (message==="Player 1 wins!" || message==="Player 2 wins!") {
-    if (!data.questWin) {
-      data.questWin = true;
-      data.xp += 50;
-    }
-  }
-
-  data.coins += 20;
-  data.xp += 15;
-  saveData();
-
-  popup(message, `Final score: Player 1 ${scores[0]} — ${scores[1]} ${mode==="cpu" ? "Computer" : "Player 2"}. You earned 15 XP and 20 coins!`, "🏆");
-  showNotice("Game over! Start a new game when you're ready.");
-}
+/* =====================================
+   COMPUTER MODE
+===================================== */
 
 function computerTurn() {
-  computerBusy = true;
-  render();
+  computerBusy=true;
+  updateGame();
   showNotice("🤖 Computer is thinking...");
 
-  setTimeout(() => {
-    if (gameOver) return;
+  cpuTimer=setTimeout(()=>{
+    if(gameOver) return;
 
-    let empty = [];
-    for (let r=0;r<size;r++) for (let c=0;c<size;c++) {
-      if (!board[r][c]) empty.push({r,c});
-    }
+    const empty=[];
 
-    const placements = Math.min(3, empty.length);
-    for (let i=0;i<placements;i++) {
-      const index = Math.floor(Math.random()*empty.length);
-      const spot = empty.splice(index,1)[0];
-      board[spot.r][spot.c] = Math.random()<.5 ? "X" : "O";
-    }
-
-    const matches = getMatches();
-    matches.forEach(m => {
-      if (!claimed.has(m.key)) {
-        claimed.add(m.key);
-        scores[1]++;
-        data.patterns++;
-        data.xp += 5;
-        data.coins += 5;
+    for(let r=0;r<size;r++) {
+      for(let c=0;c<size;c++) {
+        if(board[r][c]==="") empty.push({r,c});
       }
-    });
-
-    empty = [];
-    for (let r=0;r<size;r++) for (let c=0;c<size;c++) {
-      if (!board[r][c]) empty.push({r,c});
     }
 
-    if (empty.length) {
-      const spot = empty[Math.floor(Math.random()*empty.length)];
-      board[spot.r][spot.c] = Math.random()<.5 ? "X" : "O";
-    }
-
-    computerBusy = false;
-    saveData();
-
-    if (board.every(row => row.every(cell => cell!==""))) {
+    if(!empty.length) {
       endGame();
-    } else {
-      currentPlayer = 1;
-      phase = "place";
-      turnPlaced = 0;
-      selectedSymbol = "X";
-      updateGameText();
-      showNotice("Your turn! The computer has finished.");
+      return;
     }
-  }, 900);
+
+    /*
+      Computer selects an available cell and
+      chooses X or O automatically.
+      It uses the same scoring rules as a human.
+    */
+    const spot=empty[Math.floor(Math.random()*empty.length)];
+    selectedSymbol=Math.random()<0.5?"X":"O";
+    computerBusy=false;
+
+    placeComputerMove(spot.r,spot.c);
+  },650);
 }
 
-/* ---------------- BUTTONS ---------------- */
+function placeComputerMove(r,c) {
+  if(gameOver||board[r][c]!=="") return;
 
-document.getElementById("chooseX").onclick = () => {
+  const mover=2;
+  const symbol=selectedSymbol;
+
+  board[r][c]=symbol;
+  lastMove={r,c};
+  lastScoredCells=[];
+  gameStarted=true;
+
+  playPlaceSound(symbol);
+
+  const newPatterns=patternsCreatedBy(r,c);
+
+  if(newPatterns.length>0) {
+    newPatterns.forEach(pattern=>{
+      claimedPatterns.add(pattern.key);
+      scores[1]++;
+      data.patterns++;
+      lastScoredCells.push(...pattern.cells);
+    });
+
+    const count=newPatterns.length;
+    data.xp+=count*10;
+    data.coins+=count*5;
+
+    if(!data.questPattern&&data.patterns>=3) {
+      data.questPattern=true;
+      data.xp+=20;
+      data.coins+=10;
+    }
+
+    saveData();
+    showNotice("🤖 Computer scored "+count+" pattern"+(count===1?"!":"s!"));
+    soundScore();
+  } else {
+    showNotice("Computer placed "+symbol+". Your turn!");
+  }
+
+  updateGame();
+
+  if(board.every(row=>row.every(cell=>cell!==""))) {
+    endGame();
+    return;
+  }
+
+  currentPlayer=1;
   selectedSymbol="X";
-  render();
-};
+  updateGame();
+}
 
-document.getElementById("chooseO").onclick = () => {
-  selectedSymbol="O";
-  render();
-};
+/* =====================================
+   GAME END
+===================================== */
 
-document.getElementById("finishPlace").onclick = finishPlacing;
-document.getElementById("noMatches").onclick = finishSearching;
+function endGame() {
+  gameOver=true;
+  computerBusy=false;
 
-document.getElementById("finalPlace").onclick = () => {
-  showNotice("Choose X or O, then click an empty board cell.");
-};
+  data.games++;
 
-document.getElementById("newGame").onclick = newGame;
+  let result;
+  let emoji;
 
-document.getElementById("boardSize").onchange = newGame;
+  if(scores[0]>scores[1]) {
+    result="PLAYER 1 WINS!";
+    emoji="🏆";
+    data.wins++;
 
-document.getElementById("pvpBtn").onclick = () => {
+    if(!data.questWin) {
+      data.questWin=true;
+      data.xp+=50;
+    }
+  } else if(scores[1]>scores[0]) {
+    result=mode==="cpu"?"COMPUTER WINS!":"PLAYER 2 WINS!";
+    emoji="🥇";
+
+    if(mode==="pvp") {
+      data.wins++;
+      if(!data.questWin) {
+        data.questWin=true;
+        data.xp+=50;
+      }
+    }
+  } else {
+    result="IT'S A DRAW!";
+    emoji="🤝";
+  }
+
+  data.coins+=20;
+  data.xp+=15;
+
+  saveData();
+  updateGame();
+  soundVictory();
+
+  popup(
+    result,
+    "Final score: Player 1 "+scores[0]+" — "+scores[1]+
+    " "+(mode==="cpu"?"Computer":"Player 2")+
+    ". You earned 15 XP and 20 coins!",
+    emoji
+  );
+
+  showNotice("Game finished! Start a new game to play again.");
+}
+
+/* =====================================
+   SYMBOL SELECTION
+===================================== */
+
+function chooseSymbol(symbol) {
+  if(gameOver||computerBusy) return;
+  if(mode==="cpu"&&currentPlayer===2) return;
+
+  selectedSymbol=symbol;
+  updateGame();
+  showNotice(playerName(currentPlayer)+" selected "+symbol+". Choose a cell!");
+}
+
+document.getElementById("chooseX").onclick=()=>chooseSymbol("X");
+document.getElementById("chooseO").onclick=()=>chooseSymbol("O");
+
+document.addEventListener("keydown",event=>{
+  if(event.repeat) return;
+
+  const tag=event.target.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT") return;
+
+  if(event.key.toLowerCase()==="x") chooseSymbol("X");
+  if(event.key.toLowerCase()==="o") chooseSymbol("O");
+});
+
+/* =====================================
+   MODE AND BOARD CONTROLS
+===================================== */
+
+document.getElementById("newGame").onclick=newGame;
+document.getElementById("boardSize").onchange=newGame;
+
+document.getElementById("pvpBtn").onclick=()=>{
   mode="pvp";
   document.getElementById("pvpBtn").classList.add("active");
   document.getElementById("cpuBtn").classList.remove("active");
   newGame();
 };
 
-document.getElementById("cpuBtn").onclick = () => {
+document.getElementById("cpuBtn").onclick=()=>{
   mode="cpu";
   document.getElementById("cpuBtn").classList.add("active");
   document.getElementById("pvpBtn").classList.remove("active");
   newGame();
 };
 
-document.getElementById("helpBtn").onclick = () => {
+document.getElementById("helpBtn").onclick=()=>{
   popup(
     "HOW TO PLAY",
-    "1. Choose X or O and place as many symbols as you want. 2. Press Finish Placing. 3. Find and click X-O-X patterns to claim points. 4. Press No More Matches. 5. Place one final symbol. Then the next player takes their turn!",
+    "Choose X or O using the buttons or your keyboard. Place one symbol in an empty cell. The turn automatically passes to the next player. Whenever your move completes a new X-O-X pattern horizontally, vertically or diagonally, you automatically receive the point. One move can score multiple patterns. The first player with the highest score when the board is full wins!",
     "📖"
   );
 };
 
-/* ---------------- ORIGINAL BACKGROUND MUSIC ---------------- */
+/* =====================================
+   ORIGINAL SYNTHESIZED SOUND EFFECTS
+===================================== */
 
-/* A small original electronic loop made with browser-generated sounds.
-   Browsers start audio only after the player presses the music button. */
+let audioContext=null;
+let soundOn=true;
+let musicOn=false;
+let musicTimer=null;
+let musicStep=0;
 
-let audioContext = null;
-let musicTimer = null;
-let musicOn = false;
-let soundOn = true;
-let beat = 0;
+function getAudio() {
+  if(!audioContext) {
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass) return null;
+    audioContext=new AudioContextClass();
+  }
+
+  if(audioContext.state==="suspended") audioContext.resume();
+  return audioContext;
+}
+
+function tone(freq,duration,type="sine",volume=0.08,delay=0) {
+  if(!soundOn) return;
+
+  const ctx=getAudio();
+  if(!ctx) return;
+
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  const start=ctx.currentTime+delay;
+
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,start);
+
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start+duration+0.02);
+}
+
+function playPlaceSound(symbol) {
+  tone(symbol==="X"?520:390,0.12,"sine",0.075);
+  tone(symbol==="X"?780:585,0.08,"triangle",0.035,0.07);
+}
+
+function soundScore() {
+  tone(523,0.18,"triangle",0.08);
+  tone(659,0.18,"triangle",0.08,0.12);
+  tone(784,0.28,"triangle",0.09,0.24);
+}
+
+function soundVictory() {
+  tone(523,0.25,"triangle",0.08);
+  tone(659,0.25,"triangle",0.08,0.18);
+  tone(784,0.25,"triangle",0.08,0.36);
+  tone(1046,0.45,"triangle",0.09,0.54);
+}
+
+function soundLevel() {
+  tone(659,0.15,"sine",0.07);
+  tone(880,0.15,"sine",0.07,0.12);
+  tone(1174,0.3,"sine",0.07,0.24);
+}
+
+/* =====================================
+   ORIGINAL ELECTRONIC BACKGROUND MUSIC
+===================================== */
+
+const melody=[
+  261.63,329.63,392.00,329.63,
+  293.66,349.23,440.00,392.00,
+  261.63,329.63,392.00,523.25,
+  440.00,392.00,329.63,293.66
+];
+
+function musicNote(freq,when,duration,volume=0.035) {
+  const ctx=getAudio();
+  if(!ctx) return;
+
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  const filter=ctx.createBiquadFilter();
+
+  osc.type="triangle";
+  osc.frequency.setValueAtTime(freq,when);
+
+  filter.type="lowpass";
+  filter.frequency.value=1800;
+
+  gain.gain.setValueAtTime(0.0001,when);
+  gain.gain.exponentialRampToValueAtTime(volume,when+0.04);
+  gain.gain.setValueAtTime(volume,when+duration*0.55);
+  gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(when);
+  osc.stop(when+duration+0.02);
+}
+
+function musicTick() {
+  if(!musicOn) return;
+
+  const ctx=getAudio();
+  if(!ctx) return;
+
+  const now=ctx.currentTime;
+  const note=melody[musicStep%melody.length];
+
+  musicNote(note,now,0.28,0.026);
+
+  if(musicStep%4===0) {
+    musicNote(note/2,now,0.5,0.018);
+  }
+
+  musicStep++;
+}
 
 function startMusic() {
-  if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  }
-  if (audioContext.state==="suspended") audioContext.resume();
+  getAudio();
+  if(!audioContext) return;
 
-  musicOn = true;
-  document.getElementById("musicBtn").textContent = "♫";
-  document.getElementById("musicBtn").style.borderColor = "#49ff9b";
-
-  const notes = [261.63,329.63,392,329.63,293.66,349.23,440,392];
-
-  musicTimer = setInterval(() => {
-    if (!musicOn || !audioContext) return;
-
-    const now = audioContext.currentTime;
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    osc.type = "triangle";
-    osc.frequency.value = notes[beat % notes.length];
-    gain.gain.setValueAtTime(.0001,now);
-    gain.gain.exponentialRampToValueAtTime(.045,now+.025);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+.24);
-
-    osc.connect(gain);
-    gain.connect(audioContext.destination);
-    osc.start(now);
-    osc.stop(now+.25);
-
-    beat++;
-  },260);
+  musicOn=true;
+  musicStep=0;
+  document.getElementById("musicBtn").classList.add("on");
+  musicTick();
+  musicTimer=setInterval(musicTick,300);
 }
 
 function stopMusic() {
-  musicOn = false;
+  musicOn=false;
   clearInterval(musicTimer);
-  document.getElementById("musicBtn").textContent = "♫";
-  document.getElementById("musicBtn").style.borderColor = "#8061db";
+  document.getElementById("musicBtn").classList.remove("on");
 }
 
-document.getElementById("musicBtn").onclick = () => {
-  if (musicOn) stopMusic();
+document.getElementById("musicBtn").onclick=()=>{
+  if(musicOn) stopMusic();
   else startMusic();
 };
 
-function playTone(freq,duration) {
-  if (!soundOn) return;
-  try {
-    if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state==="suspended") audioContext.resume();
+document.getElementById("soundBtn").onclick=()=>{
+  soundOn=!soundOn;
+  document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";
+  document.getElementById("soundBtn").classList.toggle("on",soundOn);
 
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const now = audioContext.currentTime;
-
-    osc.frequency.value=freq;
-    osc.type="sine";
-    gain.gain.setValueAtTime(.07,now);
-    gain.gain.exponentialRampToValueAtTime(.001,now+duration);
-    osc.connect(gain);
-    gain.connect(audioContext.destination);
-    osc.start(now);
-    osc.stop(now+duration);
-  } catch(e) {}
-}
-
-document.getElementById("soundBtn").onclick = () => {
-  soundOn = !soundOn;
-  document.getElementById("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+  if(soundOn) tone(660,0.12);
 };
 
-/* ---------------- START ---------------- */
+/* =====================================
+   INITIALIZE
+===================================== */
 
 updateProgress();
 newGame();
