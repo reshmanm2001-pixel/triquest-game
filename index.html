@@ -5,9 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09051e">
-<title>TRIQUEST — X-O-X Challenge</title>
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2309051e'/%3E%3Ctext x='50' y='68' font-size='65' text-anchor='middle' fill='%2300eaff' font-weight='bold'%3EX%3C/text%3E%3Ccircle cx='77' cy='25' r='13' fill='none' stroke='%23ff4de1' stroke-width='7'/%3E%3C/svg%3E">
+<title>TRIQUEST | Pattern Challenge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2309051e'/%3E%3Ctext x='50' y='70' font-size='68' text-anchor='middle' fill='%2300eaff'%3EX%3C/text%3E%3C/svg%3E">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
@@ -15,11 +14,10 @@
 :root {
   --cyan:#00eaff;
   --pink:#ff4de1;
-  --purple:#9b5cff;
+  --purple:#a36bff;
   --yellow:#ffdc55;
   --green:#49ff9b;
   --bg:#08051e;
-  --panel:#17113b;
 }
 
 * { box-sizing:border-box; }
@@ -28,10 +26,10 @@ body {
   margin:0;
   min-height:100vh;
   color:white;
-  font-family:Nunito,sans-serif;
+  font-family:Nunito,Arial,sans-serif;
   background:
-    radial-gradient(ellipse at 15% 5%,#29115e,transparent 38%),
-    radial-gradient(ellipse at 85% 20%,#301052,transparent 35%),
+    radial-gradient(ellipse at 10% 5%,#35105e,transparent 38%),
+    radial-gradient(ellipse at 90% 30%,#251052,transparent 38%),
     var(--bg);
 }
 
@@ -40,33 +38,26 @@ button,select { font:inherit; }
 button {
   color:white;
   cursor:pointer;
-  border:0;
   font-weight:900;
-  transition:.18s ease;
-}
-
-button:hover:not(:disabled) {
-  transform:translateY(-2px);
-  filter:brightness(1.15);
 }
 
 button:disabled {
-  opacity:.45;
+  opacity:.5;
   cursor:not-allowed;
 }
 
 .topbar {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:12px;
-  padding:15px 4%;
-  border-bottom:1px solid #6540a9;
+  padding:14px 4%;
   background:#0c0827ed;
+  border-bottom:1px solid #6540a9;
   position:sticky;
   top:0;
   z-index:5;
-  backdrop-filter:blur(14px);
+  backdrop-filter:blur(12px);
 }
 
 .brand {
@@ -76,31 +67,21 @@ button:disabled {
 }
 
 .logo {
-  width:50px;
-  height:50px;
+  width:48px;
+  height:48px;
   display:grid;
   place-items:center;
-  border-radius:16px;
-  font-size:29px;
-  font-weight:1000;
+  border-radius:15px;
   color:var(--cyan);
-  background:linear-gradient(135deg,#172b76,#35105c);
+  background:#171b50;
   border:2px solid var(--cyan);
-  box-shadow:0 0 17px #00dfff88;
-  position:relative;
-}
-
-.logo:after {
-  content:"O";
-  color:var(--pink);
-  font-size:16px;
-  position:absolute;
-  top:-9px;
-  right:-8px;
+  box-shadow:0 0 16px #00dfff88;
+  font-size:30px;
+  font-weight:1000;
 }
 
 .brand-name {
-  font-size:26px;
+  font-size:25px;
   font-weight:1000;
   letter-spacing:2px;
   background:linear-gradient(90deg,var(--pink),var(--cyan),var(--yellow));
@@ -135,18 +116,17 @@ button:disabled {
 
 .hero {
   text-align:center;
-  padding:30px 15px 18px;
+  padding:28px 14px 18px;
 }
 
 .hero h1 {
   font-size:clamp(30px,5vw,58px);
+  line-height:1.12;
   margin:0;
-  line-height:1.15;
-  font-weight:1000;
   background:linear-gradient(90deg,#ff65e7,#9c78ff,#00eaff,#ffdf68);
   color:transparent;
   -webkit-background-clip:text;
-  filter:drop-shadow(0 0 15px #9b5cff66);
+  font-weight:1000;
 }
 
 .hero p {
@@ -154,44 +134,26 @@ button:disabled {
   margin:10px 0;
 }
 
-.tags {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:15px;
-}
-
-.tag {
-  background:#21164b;
-  border:1px solid #6949ba;
-  border-radius:30px;
-  padding:7px 12px;
-  color:#e7dcff;
-  font-size:12px;
-  font-weight:800;
-}
-
 .layout {
-  max-width:1400px;
+  width:min(1400px,100%);
   margin:auto;
-  padding:15px;
+  padding:14px;
   display:grid;
-  grid-template-columns:210px minmax(300px,1fr) 210px;
-  gap:15px;
+  grid-template-columns:200px minmax(0,1fr) 200px;
+  gap:14px;
 }
 
 .panel {
-  background:linear-gradient(145deg,#1c1646ed,#100b2feF);
+  background:linear-gradient(145deg,#1c1646ed,#100b2fee);
   border:1px solid #6442b2;
-  border-radius:20px;
-  padding:16px;
-  box-shadow:0 0 20px #7c39ff20;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 0 18px #7c39ff20;
 }
 
 .panel h3 {
   margin:0 0 12px;
-  font-size:16px;
+  font-size:15px;
 }
 
 .side-card { margin-bottom:12px; }
@@ -200,8 +162,8 @@ button:disabled {
   display:flex;
   justify-content:space-between;
   gap:8px;
-  padding:9px 0;
-  border-bottom:1px solid #ffffff16;
+  padding:8px 0;
+  border-bottom:1px solid #ffffff17;
   font-size:13px;
 }
 
@@ -213,17 +175,17 @@ button:disabled {
 }
 
 .daily-icon {
-  font-size:38px;
   text-align:center;
+  font-size:38px;
   margin:8px;
 }
 
 .action-btn {
-  padding:11px 16px;
-  border-radius:13px;
-  background:linear-gradient(135deg,#087cc1,#1742a1);
   border:1px solid var(--cyan);
-  box-shadow:0 0 12px #00dfff33;
+  border-radius:12px;
+  padding:11px 15px;
+  background:linear-gradient(135deg,#087cc1,#1742a1);
+  box-shadow:0 0 10px #00dfff33;
 }
 
 .action-btn.pink {
@@ -247,12 +209,11 @@ button:disabled {
 }
 
 .action-btn.selected {
-  outline:3px solid white;
+  outline:2px solid white;
   outline-offset:2px;
-  box-shadow:0 0 20px currentColor;
 }
 
-.main-panel { padding:17px; }
+.main-panel { min-width:0; }
 
 .controls {
   display:flex;
@@ -260,111 +221,108 @@ button:disabled {
   align-items:center;
   flex-wrap:wrap;
   gap:9px;
-  margin-bottom:18px;
+  margin-bottom:17px;
 }
 
 .pill {
-  border-radius:30px;
-  padding:10px 16px;
-  background:#21194e;
   border:1px solid #6653ae;
+  border-radius:30px;
+  padding:10px 15px;
+  background:#21194e;
 }
 
 .pill.active {
-  background:linear-gradient(90deg,#075b9b,#4930a5);
   border-color:var(--cyan);
-  box-shadow:0 0 14px #00dfff77;
+  background:#174c82;
+  box-shadow:0 0 12px #00dfff77;
 }
 
 select {
-  padding:9px 12px;
   color:white;
   background:#21194e;
   border:1px solid #7764c7;
   border-radius:10px;
+  padding:9px 11px;
   font-weight:800;
 }
 
 .game-area {
   display:grid;
-  grid-template-columns:minmax(160px,.8fr) minmax(230px,1fr);
-  gap:15px;
+  grid-template-columns:minmax(160px,.75fr) minmax(0,1fr);
+  gap:14px;
   align-items:center;
 }
 
 .score-cards {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:9px;
+  gap:8px;
 }
 
 .score-card {
-  padding:13px 6px;
   text-align:center;
-  border-radius:17px;
+  border-radius:15px;
+  padding:12px 5px;
   background:#101e50;
   border:1px solid var(--cyan);
-  box-shadow:0 0 15px #00cfff35;
 }
 
 .score-card.pink {
   background:#381449;
   border-color:var(--pink);
-  box-shadow:0 0 15px #ff4de135;
 }
 
 .player-name {
-  font-size:12px;
+  font-size:11px;
   font-weight:900;
 }
 
 .score-number {
-  font-size:40px;
+  font-size:38px;
   font-weight:1000;
 }
 
 .score-caption {
-  font-size:10px;
   color:#d9d2ff;
+  font-size:10px;
 }
 
 .turn-box {
-  margin-top:13px;
-  padding:17px 12px;
-  text-align:center;
+  margin-top:12px;
+  padding:15px 10px;
   border:1px solid #7353cb;
-  border-radius:17px;
+  border-radius:15px;
   background:#0d0b30;
+  text-align:center;
 }
 
 .turn-box h2 {
-  font-size:19px;
   margin:0 0 8px;
   color:var(--yellow);
+  font-size:18px;
 }
 
 .turn-box p {
+  margin:0;
   font-size:13px;
   color:#cfc5ff;
-  margin:0;
 }
 
 .symbol-picker {
   display:flex;
   gap:10px;
   justify-content:center;
-  margin-top:14px;
+  margin-top:13px;
 }
 
 .symbol-btn {
-  flex:1;
-  max-width:115px;
-  padding:10px;
-  border-radius:13px;
-  font-size:26px;
+  width:90px;
+  padding:9px;
+  border-radius:12px;
   background:#10244c;
   border:2px solid var(--cyan);
   color:var(--cyan);
+  font-size:27px;
 }
 
 .symbol-btn.o {
@@ -376,40 +334,50 @@ select {
 .symbol-btn.selected {
   outline:3px solid white;
   outline-offset:2px;
-  box-shadow:0 0 18px currentColor;
+  box-shadow:0 0 17px currentColor;
 }
 
 .keyboard-help {
-  text-align:center;
   color:#a99bd7;
   font-size:11px;
+  text-align:center;
   margin-top:9px;
 }
 
-.board-wrap {
-  padding:9px;
-  border-radius:18px;
+/* IMPORTANT: cells keep their size.
+   The board scrolls instead of squeezing cells. */
+
+.board-scroll {
+  width:100%;
+  overflow:auto;
+  padding:7px;
+  border-radius:17px;
+  background:#090722;
   border:2px solid #8a5cff;
-  background:#0b0927;
-  box-shadow:0 0 22px #7b43ff77;
+  box-shadow:0 0 20px #7b43ff55;
+  overscroll-behavior:contain;
 }
 
 .board {
   display:grid;
   gap:5px;
+  width:max-content;
+  margin:auto;
 }
 
 .cell {
-  aspect-ratio:1;
-  min-width:0;
+  width:48px;
+  height:48px;
   padding:0;
-  border-radius:7px;
+  flex:none;
+  border-radius:8px;
   background:linear-gradient(145deg,#252654,#151638);
   border:1px solid #55558d;
   display:grid;
   place-items:center;
-  font-size:clamp(16px,3vw,31px);
+  font-size:27px;
   font-weight:1000;
+  touch-action:manipulation;
 }
 
 .cell.x {
@@ -433,21 +401,21 @@ select {
   box-shadow:0 0 13px #ffdb55;
 }
 
-.action-row {
-  display:flex;
-  gap:9px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-top:17px;
+.notice {
+  min-height:28px;
+  margin-top:13px;
+  text-align:center;
+  color:var(--yellow);
+  font-weight:900;
+  font-size:13px;
 }
 
-.notice {
-  min-height:26px;
-  text-align:center;
-  margin-top:13px;
-  color:var(--yellow);
-  font-size:13px;
-  font-weight:900;
+.action-row {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:16px;
 }
 
 .progress {
@@ -462,8 +430,6 @@ select {
   height:100%;
   width:0;
   background:linear-gradient(90deg,var(--pink),var(--cyan));
-  border-radius:20px;
-  transition:width .4s;
 }
 
 .reward-strip {
@@ -475,7 +441,7 @@ select {
 .reward-item {
   padding:13px 7px;
   text-align:center;
-  border-radius:15px;
+  border-radius:14px;
   background:#1d1748;
   border:1px solid #6347ae;
   font-size:12px;
@@ -488,29 +454,28 @@ select {
 }
 
 .bottom {
-  max-width:1400px;
-  margin:0 auto 25px;
-  padding:15px;
+  width:min(1400px,calc(100% - 28px));
+  margin:0 auto 24px;
 }
 
 .modal {
   position:fixed;
   inset:0;
-  background:#050319ed;
   z-index:20;
   display:none;
   align-items:center;
   justify-content:center;
   padding:20px;
+  background:#050319ed;
 }
 
 .modal.show { display:flex; }
 
 .modal-card {
   width:min(420px,100%);
+  padding:26px;
   text-align:center;
-  padding:28px;
-  border-radius:23px;
+  border-radius:22px;
   background:linear-gradient(145deg,#302064,#100b32);
   border:2px solid var(--pink);
   box-shadow:0 0 35px #c04cff88;
@@ -520,10 +485,10 @@ select {
 .modal-card p { color:#ded5ff; line-height:1.6; }
 
 footer {
+  padding:15px;
   text-align:center;
   color:#8e82c0;
   font-size:12px;
-  padding:15px;
 }
 
 @media(max-width:950px) {
@@ -537,16 +502,15 @@ footer {
 }
 
 @media(max-width:600px) {
-  .topbar { padding:11px; }
+  .topbar { padding:10px; }
   .brand-name { font-size:21px; }
   .brand-sub { font-size:9px; }
-  .logo { width:43px;height:43px; }
+  .logo { width:42px;height:42px; }
   .game-area { grid-template-columns:1fr; }
   .panel { padding:11px; }
-  .main-panel { padding:10px; }
   .left-side,.right-side { grid-template-columns:1fr 1fr; }
   .reward-strip { grid-template-columns:repeat(2,1fr); }
-  .cell { border-radius:5px; }
+  .cell { width:46px;height:46px;font-size:25px; }
 }
 </style>
 </head>
@@ -572,12 +536,6 @@ footer {
 <section class="hero">
   <h1>THINK FAST. SPOT THE PATTERN.</h1>
   <p>One board. Endless possibilities. Can you spot them all? ✨</p>
-  <div class="tags">
-    <span class="tag">⚡ BRAIN POWER</span>
-    <span class="tag">🎯 PATTERN HUNT</span>
-    <span class="tag">🏆 LEVEL UP</span>
-    <span class="tag">💎 COLLECT REWARDS</span>
-  </div>
 </section>
 
 <div class="layout">
@@ -595,14 +553,14 @@ footer {
     <section class="panel side-card">
       <h3>🔥 YOUR STREAK</h3>
       <div style="font-size:30px;font-weight:1000" id="streak">0 Days</div>
-      <div style="color:#c9baff;font-size:12px">Come back and play again!</div>
+      <div style="font-size:12px;color:#c9baff">Come back and play again!</div>
     </section>
 
     <section class="panel side-card">
       <h3>🎯 MINI QUESTS</h3>
-      <div id="questPlay" class="stat-line">☐ Play a game <b>+10 XP</b></div>
-      <div id="questPattern" class="stat-line">☐ Score 3 patterns <b>+20 XP</b></div>
-      <div id="questWin" class="stat-line">☐ Win a game <b>+50 XP</b></div>
+      <div class="stat-line" id="questPlay">☐ Play a game <b>+10 XP</b></div>
+      <div class="stat-line" id="questPattern">☐ Score 3 patterns <b>+20 XP</b></div>
+      <div class="stat-line" id="questWin">☐ Win a game <b>+50 XP</b></div>
     </section>
 
     <section class="panel side-card">
@@ -632,6 +590,7 @@ footer {
     </div>
 
     <div class="game-area">
+
       <div>
         <div class="score-cards">
           <div class="score-card">
@@ -649,7 +608,7 @@ footer {
 
         <div class="turn-box">
           <h2 id="turnTitle">PLAYER 1'S TURN</h2>
-          <p id="turnText">Choose X or O, then place it anywhere on the board.</p>
+          <p id="turnText">Choose X or O, then place one symbol.</p>
         </div>
 
         <div class="symbol-picker">
@@ -658,13 +617,14 @@ footer {
         </div>
 
         <div class="keyboard-help">
-          Press X or O on your keyboard to select a symbol.
+          Keyboard: press X or O to choose your symbol.
         </div>
       </div>
 
-      <div class="board-wrap">
+      <div class="board-scroll" id="boardScroll">
         <div class="board" id="board"></div>
       </div>
+
     </div>
 
     <div class="action-row">
@@ -677,8 +637,8 @@ footer {
   <aside class="right-side">
     <section class="panel side-card">
       <h3>🏆 ACHIEVEMENTS</h3>
-      <div class="stat-line"><span>🎮 Games played</span><b id="games">0</b></div>
-      <div class="stat-line"><span>🎯 Patterns scored</span><b id="patterns">0</b></div>
+      <div class="stat-line"><span>🎮 Games</span><b id="games">0</b></div>
+      <div class="stat-line"><span>🎯 Patterns</span><b id="patterns">0</b></div>
       <div class="stat-line"><span>🥇 Wins</span><b id="wins">0</b></div>
     </section>
 
@@ -687,7 +647,7 @@ footer {
       <div class="progress">
         <div class="progress-fill" id="levelBar"></div>
       </div>
-      <div style="font-size:12px;text-align:center;margin-top:7px;color:#d9d0ff" id="levelText">
+      <div id="levelText" style="font-size:12px;text-align:center;margin-top:7px">
         0 / 100 XP
       </div>
     </section>
@@ -696,16 +656,13 @@ footer {
       <h3>🎁 NEXT UNLOCK</h3>
       <div style="font-size:43px;text-align:center">🧰</div>
       <div style="text-align:center;font-weight:900" id="nextReward">Reach Level 2!</div>
-      <p style="font-size:12px;color:#c9baff;text-align:center">
-        Play and earn XP to level up.
-      </p>
     </section>
   </aside>
 
 </div>
 
 <section class="bottom panel">
-  <h3 style="margin-top:0">✨ YOUR REWARD COLLECTION</h3>
+  <h3>✨ YOUR REWARD COLLECTION</h3>
   <div class="reward-strip">
     <div class="reward-item"><span>🎨</span>Board themes</div>
     <div class="reward-item"><span>🧑‍🎤</span>Player avatars</div>
@@ -726,14 +683,183 @@ footer {
 </div>
 
 <script>
-/* =====================================
+/* =========================================
+   AUDIO ENGINE
+   Uses browser-generated original sounds.
+========================================= */
+
+let audioContext = null;
+let soundOn = true;
+let musicOn = false;
+let musicTimer = null;
+let musicStep = 0;
+
+function getAudio() {
+  if (!audioContext) {
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioClass) {
+      showNotice("Audio is not supported in this browser.");
+      return null;
+    }
+    audioContext = new AudioClass();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  return audioContext;
+}
+
+function playTone(freq, duration, type="sine", volume=0.07, delay=0) {
+  if (!soundOn) return;
+
+  const ctx = getAudio();
+  if (!ctx) return;
+
+  const start = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, start);
+
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(start);
+  osc.stop(start + duration + 0.02);
+}
+
+function placeSound(symbol) {
+  playTone(symbol === "X" ? 520 : 390, 0.13, "sine", 0.09);
+  playTone(symbol === "X" ? 780 : 585, 0.10, "triangle", 0.04, 0.07);
+}
+
+function scoreSound() {
+  playTone(523, 0.20, "triangle", 0.09);
+  playTone(659, 0.20, "triangle", 0.09, 0.13);
+  playTone(784, 0.30, "triangle", 0.09, 0.26);
+}
+
+function victorySound() {
+  playTone(523, 0.25, "triangle", 0.08);
+  playTone(659, 0.25, "triangle", 0.08, 0.18);
+  playTone(784, 0.25, "triangle", 0.08, 0.36);
+  playTone(1046, 0.45, "triangle", 0.09, 0.54);
+}
+
+function levelSound() {
+  playTone(659, 0.15, "sine", 0.08);
+  playTone(880, 0.15, "sine", 0.08, 0.12);
+  playTone(1174, 0.30, "sine", 0.08, 0.24);
+}
+
+/* Original synthesized electronic melody */
+
+const melody = [
+  261.63,329.63,392.00,329.63,
+  293.66,349.23,440.00,392.00,
+  261.63,329.63,392.00,523.25,
+  440.00,392.00,329.63,293.66
+];
+
+function musicNote(freq, when, duration, volume) {
+  const ctx = getAudio();
+  if (!ctx) return;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(freq, when);
+
+  filter.type = "lowpass";
+  filter.frequency.value = 1800;
+
+  gain.gain.setValueAtTime(0.0001, when);
+  gain.gain.exponentialRampToValueAtTime(volume, when + 0.04);
+  gain.gain.setValueAtTime(volume, when + duration * 0.5);
+  gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(when);
+  osc.stop(when + duration + 0.02);
+}
+
+function musicTick() {
+  if (!musicOn) return;
+
+  const ctx = getAudio();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const note = melody[musicStep % melody.length];
+
+  musicNote(note, now, 0.28, 0.026);
+
+  if (musicStep % 4 === 0) {
+    musicNote(note / 2, now, 0.48, 0.018);
+  }
+
+  musicStep++;
+}
+
+function startMusic() {
+  getAudio();
+  if (!audioContext) return;
+
+  if (musicOn) return;
+
+  musicOn = true;
+  musicStep = 0;
+
+  document.getElementById("musicBtn").classList.add("on");
+  document.getElementById("musicBtn").textContent = "♫ ON";
+
+  musicTick();
+  musicTimer = setInterval(musicTick, 300);
+}
+
+function stopMusic() {
+  musicOn = false;
+  clearInterval(musicTimer);
+
+  document.getElementById("musicBtn").classList.remove("on");
+  document.getElementById("musicBtn").textContent = "♫";
+}
+
+document.getElementById("musicBtn").addEventListener("click", () => {
+  getAudio();
+  if (musicOn) stopMusic();
+  else startMusic();
+});
+
+document.getElementById("soundBtn").addEventListener("click", () => {
+  soundOn = !soundOn;
+
+  document.getElementById("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("soundBtn").classList.toggle("on", soundOn);
+
+  if (soundOn) playTone(660, 0.12);
+});
+
+/* =========================================
    PLAYER PROGRESS
-===================================== */
+========================================= */
 
 const defaults = {
-  coins:0, xp:0, gems:0,
-  games:0, patterns:0, wins:0,
-  streak:0, lastDay:"",
+  coins:0,xp:0,gems:0,
+  games:0,patterns:0,wins:0,
+  streak:0,lastDay:"",
   dailyClaim:"",
   questPlay:false,
   questPattern:false,
@@ -742,207 +868,220 @@ const defaults = {
 
 let data;
 try {
-  data = {...defaults,...JSON.parse(localStorage.getItem("triquestProgress") || "{}")};
+  data = {...defaults, ...JSON.parse(localStorage.getItem("triquestProgress") || "{}")};
 } catch {
   data = {...defaults};
 }
 
 function saveData() {
   try {
-    localStorage.setItem("triquestProgress",JSON.stringify(data));
+    localStorage.setItem("triquestProgress", JSON.stringify(data));
   } catch(e) {}
   updateProgress();
 }
 
 function level() {
-  return Math.floor(data.xp/100)+1;
+  return Math.floor(data.xp / 100) + 1;
 }
 
 function updateProgress() {
-  document.getElementById("coins").textContent=data.coins;
-  document.getElementById("xp").textContent=data.xp;
-  document.getElementById("gems").textContent=data.gems;
-  document.getElementById("games").textContent=data.games;
-  document.getElementById("patterns").textContent=data.patterns;
-  document.getElementById("wins").textContent=data.wins;
-  document.getElementById("streak").textContent=data.streak+" Days";
+  document.getElementById("coins").textContent = data.coins;
+  document.getElementById("xp").textContent = data.xp;
+  document.getElementById("gems").textContent = data.gems;
+  document.getElementById("games").textContent = data.games;
+  document.getElementById("patterns").textContent = data.patterns;
+  document.getElementById("wins").textContent = data.wins;
+  document.getElementById("streak").textContent = data.streak + " Days";
 
-  const lvl=level();
-  const current=data.xp%100;
-
-  document.getElementById("level").textContent=lvl;
-  document.getElementById("levelBar").style.width=current+"%";
-  document.getElementById("levelText").textContent=current+" / 100 XP";
-  document.getElementById("nextReward").textContent="Reach Level "+(lvl+1)+"!";
-
-  document.getElementById("questPlay").classList.toggle("done",data.questPlay);
-  document.getElementById("questPattern").classList.toggle("done",data.questPattern);
-  document.getElementById("questWin").classList.toggle("done",data.questWin);
+  const currentXP = data.xp % 100;
+  document.getElementById("level").textContent = level();
+  document.getElementById("levelBar").style.width = currentXP + "%";
+  document.getElementById("levelText").textContent = currentXP + " / 100 XP";
+  document.getElementById("nextReward").textContent = "Reach Level " + (level()+1) + "!";
 
   document.getElementById("questPlay").innerHTML =
-    (data.questPlay?"☑":"☐")+" Play a game <b>+10 XP</b>";
+    (data.questPlay ? "☑" : "☐") + " Play a game <b>+10 XP</b>";
   document.getElementById("questPattern").innerHTML =
-    (data.questPattern?"☑":"☐")+" Score 3 patterns <b>+20 XP</b>";
+    (data.questPattern ? "☑" : "☐") + " Score 3 patterns <b>+20 XP</b>";
   document.getElementById("questWin").innerHTML =
-    (data.questWin?"☑":"☐")+" Win a game <b>+50 XP</b>";
+    (data.questWin ? "☑" : "☐") + " Win a game <b>+50 XP</b>";
 
-  const claimed=data.dailyClaim===new Date().toDateString();
-  document.getElementById("dailyBtn").disabled=claimed;
-  document.getElementById("dailyBtn").textContent=claimed?"Claimed today ✓":"Claim reward";
+  document.getElementById("dailyBtn").disabled =
+    data.dailyClaim === new Date().toDateString();
+
+  document.getElementById("dailyBtn").textContent =
+    data.dailyClaim === new Date().toDateString() ? "Claimed today ✓" : "Claim reward";
 }
 
-function addRewards(xp,coins,message) {
-  const oldLevel=level();
-  data.xp+=xp;
-  data.coins+=coins;
+function addRewards(xp, coins, message) {
+  const oldLevel = level();
+
+  data.xp += xp;
+  data.coins += coins;
   saveData();
 
-  if(level()>oldLevel) {
-    popup("LEVEL UP!", "You reached Level "+level()+"! Keep going!", "🌟");
-    soundLevel();
+  if (level() > oldLevel) {
+    popup("LEVEL UP!", "You reached Level " + level() + "!", "🌟");
+    levelSound();
   }
 
-  if(message) showNotice(message+"  +"+xp+" XP  +"+coins+" coins!");
+  if (message) showNotice(message);
 }
 
-function showNotice(message) {
-  document.getElementById("notice").textContent=message;
-}
+document.getElementById("dailyBtn").addEventListener("click", () => {
+  const today = new Date().toDateString();
+  if (data.dailyClaim === today) return;
 
-function popup(title,text,emoji="🏆") {
-  document.getElementById("modalTitle").textContent=title;
-  document.getElementById("modalText").textContent=text;
-  document.getElementById("modalEmoji").textContent=emoji;
-  document.getElementById("modal").classList.add("show");
-}
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
 
-document.getElementById("modalClose").onclick=() => {
-  document.getElementById("modal").classList.remove("show");
-};
+  data.streak = data.lastDay === yesterday ? data.streak + 1 : 1;
+  data.lastDay = today;
+  data.dailyClaim = today;
+  data.coins += 25;
+  data.xp += 10;
 
-document.getElementById("dailyBtn").onclick=() => {
-  const today=new Date().toDateString();
-  if(data.dailyClaim===today) return;
-
-  const yesterday=new Date(Date.now()-86400000).toDateString();
-  data.streak=data.lastDay===yesterday?data.streak+1:1;
-  data.lastDay=today;
-  data.dailyClaim=today;
-  data.coins+=25;
-  data.xp+=10;
   saveData();
   popup("DAILY BONUS!", "You received 25 coins and 10 XP.", "🎁");
-  soundScore();
-};
+  scoreSound();
+});
 
-/* =====================================
-   GAME ENGINE
-===================================== */
+/* =========================================
+   GAME STATE
+========================================= */
 
-let size=8;
-let board=[];
-let currentPlayer=1;
-let scores=[0,0];
-let mode="pvp";
-let selectedSymbol="X";
-let gameOver=false;
-let computerBusy=false;
-let claimedPatterns=new Set();
-let lastMove=null;
-let lastScoredCells=[];
-let gameStarted=false;
-let cpuTimer=null;
+let size = 8;
+let board = [];
+let currentPlayer = 1;
+let scores = [0,0];
+let mode = "pvp";
+let selectedSymbol = "X";
+let gameOver = false;
+let busy = false;
+let claimedPatterns = new Set();
+let lastMove = null;
+let lastScoredCells = [];
+let computerTimer = null;
 
-const boardEl=document.getElementById("board");
+const boardEl = document.getElementById("board");
 
-function newGame() {
-  clearTimeout(cpuTimer);
-
-  size=Number(document.getElementById("boardSize").value);
-  board=Array.from({length:size},()=>Array(size).fill(""));
-  currentPlayer=1;
-  scores=[0,0];
-  selectedSymbol="X";
-  gameOver=false;
-  computerBusy=false;
-  claimedPatterns=new Set();
-  lastMove=null;
-  lastScoredCells=[];
-  gameStarted=false;
-
-  updateGame();
-  showNotice("New game! Choose X or O and make your first move. 🚀");
+function showNotice(message) {
+  document.getElementById("notice").textContent = message;
 }
 
 function playerName(player) {
-  if(player===1) return "PLAYER 1";
-  return mode==="cpu"?"COMPUTER":"PLAYER 2";
+  if (player === 1) return "PLAYER 1";
+  return mode === "cpu" ? "COMPUTER" : "PLAYER 2";
 }
 
+function popup(title, text, emoji = "🏆") {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalText").textContent = text;
+  document.getElementById("modalEmoji").textContent = emoji;
+  document.getElementById("modal").classList.add("show");
+}
+
+document.getElementById("modalClose").addEventListener("click", () => {
+  document.getElementById("modal").classList.remove("show");
+});
+
+function newGame() {
+  clearTimeout(computerTimer);
+
+  size = Number(document.getElementById("boardSize").value);
+  board = Array.from({length:size}, () => Array(size).fill(""));
+
+  currentPlayer = 1;
+  scores = [0,0];
+  selectedSymbol = "X";
+  gameOver = false;
+  busy = false;
+
+  claimedPatterns = new Set();
+  lastMove = null;
+  lastScoredCells = [];
+
+  updateGame();
+  showNotice("New game! Choose X or O and make your move. 🚀");
+}
+
+/* =========================================
+   BOARD DISPLAY
+========================================= */
+
 function updateGame() {
-  document.getElementById("score1").textContent=scores[0];
-  document.getElementById("score2").textContent=scores[1];
-  document.getElementById("player2Name").textContent=
-    mode==="cpu"?"🤖 COMPUTER":"💗 PLAYER 2";
+  document.getElementById("score1").textContent = scores[0];
+  document.getElementById("score2").textContent = scores[1];
 
-  document.getElementById("turnTitle").textContent=
-    gameOver?"GAME OVER":playerName(currentPlayer)+"'S TURN";
+  document.getElementById("player2Name").textContent =
+    mode === "cpu" ? "🤖 COMPUTER" : "💗 PLAYER 2";
 
-  document.getElementById("turnText").textContent=
-    gameOver?"Start a new game to play again.":
-    computerBusy?"Computer is choosing its move...":
+  document.getElementById("turnTitle").textContent =
+    gameOver ? "GAME OVER" : playerName(currentPlayer) + "'S TURN";
+
+  document.getElementById("turnText").textContent =
+    gameOver ? "Start a new game to play again." :
+    busy ? "Computer is thinking..." :
     "Choose X or O, then place exactly one symbol.";
 
-  document.getElementById("chooseX").classList.toggle("selected",selectedSymbol==="X");
-  document.getElementById("chooseO").classList.toggle("selected",selectedSymbol==="O");
+  document.getElementById("chooseX").classList.toggle("selected", selectedSymbol === "X");
+  document.getElementById("chooseO").classList.toggle("selected", selectedSymbol === "O");
 
-  document.getElementById("chooseX").disabled=gameOver||computerBusy;
-  document.getElementById("chooseO").disabled=gameOver||computerBusy;
+  const computerTurn = mode === "cpu" && currentPlayer === 2;
+
+  document.getElementById("chooseX").disabled = gameOver || busy || computerTurn;
+  document.getElementById("chooseO").disabled = gameOver || busy || computerTurn;
 
   renderBoard();
 }
 
 function renderBoard() {
-  boardEl.innerHTML="";
-  boardEl.style.gridTemplateColumns=`repeat(${size},minmax(0,1fr))`;
+  boardEl.innerHTML = "";
+  boardEl.style.gridTemplateColumns = `repeat(${size}, 48px)`;
 
-  for(let r=0;r<size;r++) {
-    for(let c=0;c<size;c++) {
-      const cell=document.createElement("button");
-      const symbol=board[r][c];
+  const fragment = document.createDocumentFragment();
 
-      cell.className="cell";
-      cell.textContent=symbol==="X"?"X":symbol==="O"?"O":"";
+  for (let r=0; r<size; r++) {
+    for (let c=0; c<size; c++) {
+      const symbol = board[r][c];
+      const cell = document.createElement("button");
 
-      if(symbol==="X") cell.classList.add("x");
-      if(symbol==="O") cell.classList.add("o");
+      cell.type = "button";
+      cell.className = "cell";
+      cell.textContent = symbol;
 
-      if(lastMove && lastMove.r===r && lastMove.c===c) {
+      if (symbol === "X") cell.classList.add("x");
+      if (symbol === "O") cell.classList.add("o");
+
+      if (lastMove && lastMove.r === r && lastMove.c === c) {
         cell.classList.add("last-move");
       }
 
-      if(lastScoredCells.some(p=>p.r===r&&p.c===c)) {
+      if (lastScoredCells.some(p => p.r === r && p.c === c)) {
         cell.classList.add("scored");
       }
 
-      cell.disabled=gameOver||computerBusy||
-        (mode==="cpu"&&currentPlayer===2)||symbol!=="";
+      const computerTurn = mode === "cpu" && currentPlayer === 2;
+      cell.disabled = gameOver || busy || computerTurn || symbol !== "";
 
       cell.setAttribute("aria-label",
-        symbol?`Row ${r+1}, column ${c+1}, ${symbol}`:
+        symbol ? `Row ${r+1}, column ${c+1}, ${symbol}` :
         `Empty cell, row ${r+1}, column ${c+1}`);
 
-      cell.onclick=()=>placeMove(r,c);
-      boardEl.appendChild(cell);
+      cell.addEventListener("click", () => placeHumanMove(r,c));
+      fragment.appendChild(cell);
     }
   }
+
+  boardEl.appendChild(fragment);
 }
 
-/* =====================================
-   AUTOMATIC X-O-X DETECTION
-===================================== */
+/* =========================================
+   PATTERN DETECTION
+   X-O-X in four directions.
+   Checks all positions around the latest move.
+========================================= */
 
-const directions=[
+const directions = [
   [0,1],
   [1,0],
   [1,1],
@@ -950,36 +1089,32 @@ const directions=[
 ];
 
 function patternsCreatedBy(r,c) {
-  const found=[];
+  const found = [];
 
-  for(const [dr,dc] of directions) {
-    /*
-      The new move can be the first, middle,
-      or final cell of a three-cell pattern.
-    */
-    for(let offset=0;offset<3;offset++) {
-      const sr=r-offset*dr;
-      const sc=c-offset*dc;
+  for (const [dr,dc] of directions) {
+    for (let offset=0; offset<3; offset++) {
+      const sr = r - offset*dr;
+      const sc = c - offset*dc;
 
-      const cells=[
+      const cells = [
         {r:sr,c:sc},
         {r:sr+dr,c:sc+dc},
         {r:sr+2*dr,c:sc+2*dc}
       ];
 
-      if(cells.some(p=>p.r<0||p.r>=size||p.c<0||p.c>=size)) {
-        continue;
-      }
+      if (cells.some(p =>
+        p.r < 0 || p.r >= size || p.c < 0 || p.c >= size
+      )) continue;
 
-      const a=board[cells[0].r][cells[0].c];
-      const b=board[cells[1].r][cells[1].c];
-      const d=board[cells[2].r][cells[2].c];
+      const a = board[cells[0].r][cells[0].c];
+      const b = board[cells[1].r][cells[1].c];
+      const d = board[cells[2].r][cells[2].c];
 
-      if(a!=="X"||b!=="O"||d!=="X") continue;
+      if (a !== "X" || b !== "O" || d !== "X") continue;
 
-      const key=cells.map(p=>p.r+","+p.c).join("|");
+      const key = cells.map(p => p.r + "," + p.c).join("|");
 
-      if(!claimedPatterns.has(key)) {
+      if (!claimedPatterns.has(key)) {
         found.push({key,cells});
       }
     }
@@ -988,442 +1123,290 @@ function patternsCreatedBy(r,c) {
   return found;
 }
 
-/* =====================================
-   ONE MOVE, ONE TURN
-===================================== */
+/* =========================================
+   ONE MOVE HANDLER
+   Human and computer use the same engine.
+========================================= */
 
-function placeMove(r,c) {
-  if(gameOver||computerBusy||board[r][c]!=="") return;
-  if(mode==="cpu"&&currentPlayer===2) return;
+function applyMove(r,c,symbol,mover) {
+  if (gameOver || board[r][c] !== "") return false;
 
-  const mover=currentPlayer;
-  const symbol=selectedSymbol;
+  board[r][c] = symbol;
+  lastMove = {r,c};
+  lastScoredCells = [];
 
-  board[r][c]=symbol;
-  lastMove={r,c};
-  lastScoredCells=[];
+  placeSound(symbol);
 
-  gameStarted=true;
+  const newPatterns = patternsCreatedBy(r,c);
 
-  playPlaceSound(symbol);
-
-  /* Check only patterns completed by this move. */
-  const newPatterns=patternsCreatedBy(r,c);
-
-  if(newPatterns.length>0) {
-    newPatterns.forEach(pattern=>{
+  if (newPatterns.length > 0) {
+    for (const pattern of newPatterns) {
       claimedPatterns.add(pattern.key);
       scores[mover-1]++;
       data.patterns++;
       lastScoredCells.push(...pattern.cells);
-    });
+    }
 
-    const count=newPatterns.length;
-    data.xp+=count*10;
-    data.coins+=count*5;
+    const count = newPatterns.length;
 
-    if(!data.questPattern&&data.patterns>=3) {
-      data.questPattern=true;
-      data.xp+=20;
-      data.coins+=10;
+    data.xp += count * 10;
+    data.coins += count * 5;
+
+    if (!data.questPattern && data.patterns >= 3) {
+      data.questPattern = true;
+      data.xp += 20;
+      data.coins += 10;
     }
 
     saveData();
-    showNotice(
-      "🔥 "+playerName(mover)+" scored "+count+
-      " pattern"+(count===1?"!":"s!")
-    );
-    soundScore();
+    showNotice("✨ " + playerName(mover) + " scored " + count +
+      " new pattern" + (count === 1 ? "!" : "s!"));
+
+    scoreSound();
   } else {
-    showNotice(playerName(mover)+" placed "+symbol+". Next player's turn!");
+    showNotice(playerName(mover) + " placed " + symbol + ".");
   }
 
-  if(!data.questPlay) {
-    data.questPlay=true;
-    data.xp+=10;
+  if (!data.questPlay) {
+    data.questPlay = true;
+    data.xp += 10;
     saveData();
   }
 
   updateGame();
+  return true;
+}
 
-  /* Check if board is full after scoring. */
-  if(board.every(row=>row.every(cell=>cell!==""))) {
+function boardIsFull() {
+  return board.every(row => row.every(cell => cell !== ""));
+}
+
+function finishTurn(mover) {
+  if (boardIsFull()) {
     endGame();
     return;
   }
 
-  /* The next player gets a fresh choice of X or O. */
-  currentPlayer=mover===1?2:1;
-  selectedSymbol="X";
+  currentPlayer = mover === 1 ? 2 : 1;
+  selectedSymbol = "X";
 
-  if(mode==="cpu"&&currentPlayer===2) {
-    computerTurn();
-  } else {
-    updateGame();
+  updateGame();
+
+  if (mode === "cpu" && currentPlayer === 2) {
+    startComputerTurn();
   }
 }
 
-/* =====================================
-   COMPUTER MODE
-===================================== */
+/* =========================================
+   HUMAN TURN
+========================================= */
 
-function computerTurn() {
-  computerBusy=true;
+function placeHumanMove(r,c) {
+  if (gameOver || busy) return;
+  if (mode === "cpu" && currentPlayer === 2) return;
+  if (board[r][c] !== "") return;
+
+  const mover = currentPlayer;
+  const symbol = selectedSymbol;
+
+  /* Lock immediately to prevent double clicks. */
+  busy = true;
+  updateGame();
+
+  const success = applyMove(r,c,symbol,mover);
+
+  if (!success) {
+    busy = false;
+    updateGame();
+    return;
+  }
+
+  busy = false;
+  finishTurn(mover);
+}
+
+/* =========================================
+   COMPUTER TURN
+   Exactly one timer, exactly one placement.
+========================================= */
+
+function startComputerTurn() {
+  if (gameOver || mode !== "cpu" || currentPlayer !== 2) return;
+
+  clearTimeout(computerTimer);
+
+  busy = true;
   updateGame();
   showNotice("🤖 Computer is thinking...");
 
-  cpuTimer=setTimeout(()=>{
-    if(gameOver) return;
+  computerTimer = setTimeout(() => {
+    /* Re-check state before making its single move. */
+    if (gameOver || mode !== "cpu" || currentPlayer !== 2) {
+      busy = false;
+      updateGame();
+      return;
+    }
 
-    const empty=[];
+    const emptyCells = [];
 
-    for(let r=0;r<size;r++) {
-      for(let c=0;c<size;c++) {
-        if(board[r][c]==="") empty.push({r,c});
+    for (let r=0; r<size; r++) {
+      for (let c=0; c<size; c++) {
+        if (board[r][c] === "") emptyCells.push({r,c});
       }
     }
 
-    if(!empty.length) {
+    if (emptyCells.length === 0) {
+      busy = false;
       endGame();
       return;
     }
 
-    /*
-      Computer selects an available cell and
-      chooses X or O automatically.
-      It uses the same scoring rules as a human.
-    */
-    const spot=empty[Math.floor(Math.random()*empty.length)];
-    selectedSymbol=Math.random()<0.5?"X":"O";
-    computerBusy=false;
+    /* Select ONE empty cell and ONE symbol. */
+    const spot = emptyCells[Math.floor(Math.random()*emptyCells.length)];
+    const computerSymbol = Math.random() < 0.5 ? "X" : "O";
 
-    placeComputerMove(spot.r,spot.c);
-  },650);
-}
+    const mover = 2;
 
-function placeComputerMove(r,c) {
-  if(gameOver||board[r][c]!=="") return;
+    const success = applyMove(
+      spot.r,
+      spot.c,
+      computerSymbol,
+      mover
+    );
 
-  const mover=2;
-  const symbol=selectedSymbol;
+    busy = false;
 
-  board[r][c]=symbol;
-  lastMove={r,c};
-  lastScoredCells=[];
-  gameStarted=true;
-
-  playPlaceSound(symbol);
-
-  const newPatterns=patternsCreatedBy(r,c);
-
-  if(newPatterns.length>0) {
-    newPatterns.forEach(pattern=>{
-      claimedPatterns.add(pattern.key);
-      scores[1]++;
-      data.patterns++;
-      lastScoredCells.push(...pattern.cells);
-    });
-
-    const count=newPatterns.length;
-    data.xp+=count*10;
-    data.coins+=count*5;
-
-    if(!data.questPattern&&data.patterns>=3) {
-      data.questPattern=true;
-      data.xp+=20;
-      data.coins+=10;
+    if (!success) {
+      updateGame();
+      return;
     }
 
-    saveData();
-    showNotice("🤖 Computer scored "+count+" pattern"+(count===1?"!":"s!"));
-    soundScore();
-  } else {
-    showNotice("Computer placed "+symbol+". Your turn!");
-  }
+    /* Only one move, then immediately pass back. */
+    finishTurn(mover);
 
-  updateGame();
-
-  if(board.every(row=>row.every(cell=>cell!==""))) {
-    endGame();
-    return;
-  }
-
-  currentPlayer=1;
-  selectedSymbol="X";
-  updateGame();
+  }, 700);
 }
 
-/* =====================================
+/* =========================================
    GAME END
-===================================== */
+========================================= */
 
 function endGame() {
-  gameOver=true;
-  computerBusy=false;
+  gameOver = true;
+  busy = false;
+  clearTimeout(computerTimer);
 
   data.games++;
 
   let result;
   let emoji;
 
-  if(scores[0]>scores[1]) {
-    result="PLAYER 1 WINS!";
-    emoji="🏆";
+  if (scores[0] > scores[1]) {
+    result = "PLAYER 1 WINS!";
+    emoji = "🏆";
     data.wins++;
 
-    if(!data.questWin) {
-      data.questWin=true;
-      data.xp+=50;
+    if (!data.questWin) {
+      data.questWin = true;
+      data.xp += 50;
     }
-  } else if(scores[1]>scores[0]) {
-    result=mode==="cpu"?"COMPUTER WINS!":"PLAYER 2 WINS!";
-    emoji="🥇";
 
-    if(mode==="pvp") {
+  } else if (scores[1] > scores[0]) {
+    result = mode === "cpu" ? "COMPUTER WINS!" : "PLAYER 2 WINS!";
+    emoji = "🥇";
+
+    if (mode === "pvp") {
       data.wins++;
-      if(!data.questWin) {
-        data.questWin=true;
-        data.xp+=50;
+
+      if (!data.questWin) {
+        data.questWin = true;
+        data.xp += 50;
       }
     }
+
   } else {
-    result="IT'S A DRAW!";
-    emoji="🤝";
+    result = "IT'S A DRAW!";
+    emoji = "🤝";
   }
 
-  data.coins+=20;
-  data.xp+=15;
+  data.coins += 20;
+  data.xp += 15;
 
   saveData();
   updateGame();
-  soundVictory();
+  victorySound();
 
   popup(
     result,
-    "Final score: Player 1 "+scores[0]+" — "+scores[1]+
-    " "+(mode==="cpu"?"Computer":"Player 2")+
+    "Final score: Player 1 " + scores[0] + " — " + scores[1] +
+    " " + (mode === "cpu" ? "Computer" : "Player 2") +
     ". You earned 15 XP and 20 coins!",
     emoji
   );
-
-  showNotice("Game finished! Start a new game to play again.");
 }
 
-/* =====================================
-   SYMBOL SELECTION
-===================================== */
+/* =========================================
+   SYMBOL BUTTONS AND KEYBOARD
+========================================= */
 
 function chooseSymbol(symbol) {
-  if(gameOver||computerBusy) return;
-  if(mode==="cpu"&&currentPlayer===2) return;
+  if (gameOver || busy) return;
+  if (mode === "cpu" && currentPlayer === 2) return;
 
-  selectedSymbol=symbol;
+  selectedSymbol = symbol;
   updateGame();
-  showNotice(playerName(currentPlayer)+" selected "+symbol+". Choose a cell!");
+  showNotice(playerName(currentPlayer) + " selected " + symbol + ".");
 }
 
-document.getElementById("chooseX").onclick=()=>chooseSymbol("X");
-document.getElementById("chooseO").onclick=()=>chooseSymbol("O");
+document.getElementById("chooseX").addEventListener("click", () => chooseSymbol("X"));
+document.getElementById("chooseO").addEventListener("click", () => chooseSymbol("O"));
 
-document.addEventListener("keydown",event=>{
-  if(event.repeat) return;
+document.addEventListener("keydown", event => {
+  if (event.repeat) return;
 
-  const tag=event.target.tagName;
-  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT") return;
+  const tag = event.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-  if(event.key.toLowerCase()==="x") chooseSymbol("X");
-  if(event.key.toLowerCase()==="o") chooseSymbol("O");
+  if (event.key.toLowerCase() === "x") chooseSymbol("X");
+  if (event.key.toLowerCase() === "o") chooseSymbol("O");
 });
 
-/* =====================================
-   MODE AND BOARD CONTROLS
-===================================== */
+/* =========================================
+   CONTROLS
+========================================= */
 
-document.getElementById("newGame").onclick=newGame;
-document.getElementById("boardSize").onchange=newGame;
+document.getElementById("newGame").addEventListener("click", newGame);
+document.getElementById("boardSize").addEventListener("change", newGame);
 
-document.getElementById("pvpBtn").onclick=()=>{
-  mode="pvp";
+document.getElementById("pvpBtn").addEventListener("click", () => {
+  mode = "pvp";
   document.getElementById("pvpBtn").classList.add("active");
   document.getElementById("cpuBtn").classList.remove("active");
   newGame();
-};
+});
 
-document.getElementById("cpuBtn").onclick=()=>{
-  mode="cpu";
+document.getElementById("cpuBtn").addEventListener("click", () => {
+  mode = "cpu";
   document.getElementById("cpuBtn").classList.add("active");
   document.getElementById("pvpBtn").classList.remove("active");
   newGame();
-};
+});
 
-document.getElementById("helpBtn").onclick=()=>{
+document.getElementById("helpBtn").addEventListener("click", () => {
   popup(
     "HOW TO PLAY",
-    "Choose X or O using the buttons or your keyboard. Place one symbol in an empty cell. The turn automatically passes to the next player. Whenever your move completes a new X-O-X pattern horizontally, vertically or diagonally, you automatically receive the point. One move can score multiple patterns. The first player with the highest score when the board is full wins!",
+    "Choose X or O using the buttons or keyboard. Place ONE symbol in an empty cell. The next player automatically gets the turn. When your move completes an X-O-X pattern horizontally, vertically or diagonally, you automatically receive the point. One move can score multiple new patterns. The board fills up, and the player with the highest score wins!",
     "📖"
   );
-};
+});
 
-/* =====================================
-   ORIGINAL SYNTHESIZED SOUND EFFECTS
-===================================== */
-
-let audioContext=null;
-let soundOn=true;
-let musicOn=false;
-let musicTimer=null;
-let musicStep=0;
-
-function getAudio() {
-  if(!audioContext) {
-    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-    if(!AudioContextClass) return null;
-    audioContext=new AudioContextClass();
-  }
-
-  if(audioContext.state==="suspended") audioContext.resume();
-  return audioContext;
-}
-
-function tone(freq,duration,type="sine",volume=0.08,delay=0) {
-  if(!soundOn) return;
-
-  const ctx=getAudio();
-  if(!ctx) return;
-
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  const start=ctx.currentTime+delay;
-
-  osc.type=type;
-  osc.frequency.setValueAtTime(freq,start);
-
-  gain.gain.setValueAtTime(0.0001,start);
-  gain.gain.exponentialRampToValueAtTime(volume,start+0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(start);
-  osc.stop(start+duration+0.02);
-}
-
-function playPlaceSound(symbol) {
-  tone(symbol==="X"?520:390,0.12,"sine",0.075);
-  tone(symbol==="X"?780:585,0.08,"triangle",0.035,0.07);
-}
-
-function soundScore() {
-  tone(523,0.18,"triangle",0.08);
-  tone(659,0.18,"triangle",0.08,0.12);
-  tone(784,0.28,"triangle",0.09,0.24);
-}
-
-function soundVictory() {
-  tone(523,0.25,"triangle",0.08);
-  tone(659,0.25,"triangle",0.08,0.18);
-  tone(784,0.25,"triangle",0.08,0.36);
-  tone(1046,0.45,"triangle",0.09,0.54);
-}
-
-function soundLevel() {
-  tone(659,0.15,"sine",0.07);
-  tone(880,0.15,"sine",0.07,0.12);
-  tone(1174,0.3,"sine",0.07,0.24);
-}
-
-/* =====================================
-   ORIGINAL ELECTRONIC BACKGROUND MUSIC
-===================================== */
-
-const melody=[
-  261.63,329.63,392.00,329.63,
-  293.66,349.23,440.00,392.00,
-  261.63,329.63,392.00,523.25,
-  440.00,392.00,329.63,293.66
-];
-
-function musicNote(freq,when,duration,volume=0.035) {
-  const ctx=getAudio();
-  if(!ctx) return;
-
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  const filter=ctx.createBiquadFilter();
-
-  osc.type="triangle";
-  osc.frequency.setValueAtTime(freq,when);
-
-  filter.type="lowpass";
-  filter.frequency.value=1800;
-
-  gain.gain.setValueAtTime(0.0001,when);
-  gain.gain.exponentialRampToValueAtTime(volume,when+0.04);
-  gain.gain.setValueAtTime(volume,when+duration*0.55);
-  gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
-
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start(when);
-  osc.stop(when+duration+0.02);
-}
-
-function musicTick() {
-  if(!musicOn) return;
-
-  const ctx=getAudio();
-  if(!ctx) return;
-
-  const now=ctx.currentTime;
-  const note=melody[musicStep%melody.length];
-
-  musicNote(note,now,0.28,0.026);
-
-  if(musicStep%4===0) {
-    musicNote(note/2,now,0.5,0.018);
-  }
-
-  musicStep++;
-}
-
-function startMusic() {
-  getAudio();
-  if(!audioContext) return;
-
-  musicOn=true;
-  musicStep=0;
-  document.getElementById("musicBtn").classList.add("on");
-  musicTick();
-  musicTimer=setInterval(musicTick,300);
-}
-
-function stopMusic() {
-  musicOn=false;
-  clearInterval(musicTimer);
-  document.getElementById("musicBtn").classList.remove("on");
-}
-
-document.getElementById("musicBtn").onclick=()=>{
-  if(musicOn) stopMusic();
-  else startMusic();
-};
-
-document.getElementById("soundBtn").onclick=()=>{
-  soundOn=!soundOn;
-  document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";
-  document.getElementById("soundBtn").classList.toggle("on",soundOn);
-
-  if(soundOn) tone(660,0.12);
-};
-
-/* =====================================
-   INITIALIZE
-===================================== */
+/* =========================================
+   INITIAL START
+========================================= */
 
 updateProgress();
 newGame();
 </script>
+
 </body>
 </html>
